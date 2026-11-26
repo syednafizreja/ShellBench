@@ -276,3 +276,32 @@ Datasets the verdicts and the paper numbers rest on:
 - Release zip: `dist/shellbench_dataset_v0.4.0.zip`, contents also under `dist/shellbench_dataset_v0.4.0/`. Dataset DOI `10.5281/zenodo.24194144`. Card: `docs/data_card.md`.
 
 `results/family_rc_sample.csv`, `results/family_rc_pilot*.csv` and `results/family_shell_sample.csv` are pre-release samples. The verdicts do not use them. They use `family_rc_r14_building_v2` and `family_shell`.
+
+## 6. Pre-upload checks, 27 Nov 2026
+
+`results/` was not edited. Both checks below were read from the frozen files.
+
+### Anchor building totals
+
+`results/anchor_waterfall.csv` and `results/anchor_slab_vs_shell.csv` store the same two whole-building totals for the four-storey, 0.10 g anchor:
+
+- beam-slab: 102.05276699589588 kgCO2e/m²
+- shell: 95.70665472280929 kgCO2e/m²
+- stored \(S_b\): 0.06218461742778425 (`anchor_slab_vs_shell.csv`)
+
+That fraction is 6.218461742778425%, which is 6.22% to two decimal places and 6.2% to one decimal place. The one-decimal labels on the waterfall figure are 102.1 and 95.7. Their ratio is \((102.1 - 95.7) / 102.1 = 0.06268364348677759\), or 6.27% to two decimal places. That ratio is not the stored saving. The manuscript states 6.22% for the stored saving and keeps 6.2% only as the one-decimal figure label.
+
+### Held-out storey agreement
+
+`results/surrogate_decision.csv`, column `agree`, grouped by `storeys`:
+
+| Storeys | Agree | n | Share |
+|---|---|---|---|
+| 3 | 6 | 6 | 100% |
+| 4 | 5 | 6 | 83.333...%, printed 83% |
+| 5 | 4 | 5 | 80% |
+| 6 | 6 | 6 | 100% |
+| 7 | 5 | 5 | 100% |
+| 8 | 5 | 5 | 100% |
+
+The two disagreements are `s04-p005-tg35-C40` (4 storeys) and `s05-p030-tg35-C40` (5 storeys). The six printed rates in the manuscript, 100%, 83%, 80%, 100%, 100% and 100% for 3 to 8 storeys, match these rows.

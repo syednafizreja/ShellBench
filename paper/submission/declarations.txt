@@ -1,4 +1,4 @@
-Paste each block into the matching Editorial Manager box. The generative-AI block is a template. Replace the brackets, then use that final wording in the manuscript as well.
+Paste each block into the matching Editorial Manager box.
 
 CRediT authorship contribution statement
 
@@ -18,8 +18,4 @@ The dataset that contains the frozen frames and the verdicts is archived at http
 
 Declaration of generative AI and AI-assisted technologies in the writing process
 
-TEMPLATE. Review and finalise before you paste this box. Do not submit the brackets.
-
-During the preparation of this work the author used [NAME THE TOOL] in order to [STATE THE USE IN ONE SENTENCE, for example: draft text from the author's verified project records]. After using this tool, the author reviewed and edited the content as needed and takes full responsibility for the content of the publication.
-
-The manuscript file currently carries a shorter statement of the same kind. Make the manuscript sentence and this box say the same thing before you upload.
+During the preparation of this work the author used AI coding and editing tools to assist with language polishing and plotting scripts. After using these tools, the author reviewed and verified the content as needed and takes full responsibility for all simulations, numbers and text in the publication.
