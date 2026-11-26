@@ -611,6 +611,10 @@ Compliance: sources - none new. AI use - The AI assistant drafted the plan and t
 
 pytest 287 passed in 66.27 s. No change to `results/` and no re-run of the 5,184-row sweep. Added an independent OpenSees check of the existing frame solver (worst relative error 0.196% on a portal), an A5 formwork sheet on the frozen 33 verdict rows, and a code-mapping table. Record: `paper/audit/RISK_CLOSURES.md`. No Eurocode or ACI redesign was run.
 
+## 27 Nov 2026 - Journal of Building Engineering manuscript
+
+Drafted `paper/main.tex` and `paper/refs.bib` from the audit notes and the existing paper files, and compiled `paper/main.pdf`. The title-page line is "Preprint submitted to Journal of Building Engineering" with no date. No change to `results/`. The author reviews and owns the text.
+
 ## Later (parked, outside the charter)
 
 Decided 25 Oct 2026 by the AI assistant under my hand-over ("I let you decide for the best possible impact. From now on."), within the fixed limits: no fees, no moved dates, H1-H4 frozen. Costs are estimates (judgement). Details in docs/impact_strategy.md.

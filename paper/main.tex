@@ -1,0 +1,512 @@
+% paper/main.tex
+\documentclass[preprint,12pt]{elsarticle}
+
+\usepackage{amsmath,amssymb,booktabs,graphicx,siunitx,subcaption,tabularx,array,xurl,float}
+\usepackage{hyperref}
+
+\graphicspath{{../figures/paper/}}
+\sisetup{detect-all,group-minimum-digits=4,group-separator={,}}
+\DeclareSIUnit{\kgco}{kgCO\textsubscript{2}e}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\emergencystretch=2em
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.4}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.75}
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{4}
+
+\hypersetup{
+  hidelinks,
+  hypertexnames=false,
+  pdftitle={Whole-building embodied carbon of thin-shell floors in seismic RC frames},
+  pdfauthor={Syed Nafiz Reja Hasib}
+}
+
+\journal{Journal of Building Engineering}
+\date{}
+
+\makeatletter
+\def\ps@pprintTitle{%
+  \let\@oddhead\@empty
+  \let\@evenhead\@empty
+  \def\@oddfoot{\footnotesize\itshape
+    Preprint submitted to Journal of Building Engineering\hfill}%
+  \let\@evenfoot\@oddfoot}
+\makeatother
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{Whole-Building Embodied Carbon of Thin-Shell Floors in Seismic Reinforced Concrete Frames: A Coupled Parametric Benchmark and Formwork Sensitivity Study}
+
+\author{Syed Nafiz Reja Hasib\corref{cor1}}
+\cortext[cor1]{Corresponding author.}
+\ead{syednafiz2811@gmail.com}
+\affiliation{organization={Independent Researcher}}
+\fntext[fn1]{ORCID: 0009-0002-7162-7890.}
+
+\begin{abstract}
+Thin-shell vaulted floors cut concrete in the slab, but floor-only studies leave out the seismic frame and the formwork. This study couples 5,184 shell designs to 36 reinforced-concrete frames sized to GB~50010 and GB~50011. Thirty-three frames are comparable after two height exclusions and one frame that does not converge. An automated suite of 287 tests passes. The comparator is a 120~mm cast-in-place beam-slab. That choice is a recorded change from the pre-registered search over conventional floors. The median floor-only module A1--A3 saving is 14.3\%. The median whole-building saving is 5.66\%, and 5.65\% when seven grade~I frames are left out. Thirty-two of the 33 frames are positive. The range is $-0.33\%$ to 30.68\%. The upper tail is two grade~I frames whose conventional columns are 1,300~mm. The saving does not grow with design acceleration or with storey count, and untopped shells pass the diaphragm check, so those two hypotheses are not supported. An A5 term uses published first-use formwork factors. One use erases the saving on 31 of the 32 frames that had saved carbon, for timber and for plywood, and on all 32 for plastic and for steel. Covering every saving frame needs plastic reused 50 times or steel reused 68 times. The benchmark is this plan, this baseline and modules A1--A3. It is not a Eurocode~8 or ACI redesign.
+\end{abstract}
+
+\begin{keyword}
+embodied carbon \sep thin-shell floor \sep seismic design \sep reinforced concrete \sep formwork reuse \sep life cycle assessment
+\end{keyword}
+
+\end{frontmatter}
+
+\section{Introduction}
+\label{sec:intro}
+
+Floors dominate the structural embodied carbon of real buildings. In a set of 226 fully designed projects, floors are 42\% of structural embodied carbon and 52\% of the superstructure, and foundations are 23\% \cite{fang2025}. The same projects show that floors and foundations vary more than the other structural groups. A review of industry practice also shows that the reported total moves with the modules that are counted and with the factors that are chosen \cite{dewolf2017}. This study stays inside modules A1--A3 of EN~15978 for the primary comparison, and it adds one explicit A5 formwork term as a sensitivity \cite{en15978}.
+
+Thin-shell and vaulted floors are one way to use less concrete in that floor share. A groin-vault method with prestressed ties and a non-structural fill reports a 53\% to 58\% embodied-carbon saving, and a floor 43\% to 53\% lighter, against flat slabs on spans of 6~m to 18~m \cite{hawkins2020}. Those figures are read from the Bath accepted manuscript. The same study models one column bay whose nodes are free to slide sideways, so the lateral stiffness of the columns is left out, and the further saving in columns and foundations is stated and not quantified. A full-scale segmented shell, about 100~kg/m\textsuperscript{2} and about a quarter of the mass of the flat slab it is set against, reports an A1--A3 saving of about 50\%, again for one bay and with no lateral design \cite{oval2023}. Earlier tested vaults carry the thrust with ties, either inside the floor or back into the supports \cite{liew2017,hawkins2018}. Funicular shell design sits in the same line of work \cite{rippmann2013}. A comparison of floor strategies finds shell savings of up to 65\% under gravity, and it names lateral stability as open \cite{jayasinghe2022}. Grid and floor type already move the carbon of ordinary slabs, before any shell is introduced \cite{jayasinghe2021}.
+
+In a seismic region the floor saving is not the building saving. Base shear in a code design grows with the mass that the floor removes or puts back. A lighter timber-concrete hybrid, designed to GB~50011 at 0.10~g, cut base shear by 37\% in one direction and 27\% in the other, and its core-wall footing was 700~mm against 900~mm, but both schemes use concrete shear walls and the whole frame changes \cite{zhang2023}. Floor type alone changes shear and drift in walled buildings designed to ASCE~7-16: for the five-storey models the average base-shear coefficient is 0.312 for a solid slab, 0.190 for a hollow-block slab and 0.102 for a flat slab \cite{abdelhamed2023}. Those results, not the conclusions bullet that disagrees with them on the height trend, are the numbers used here. The buildings have shear walls, so they are not bare frames. A ribbed slab and a beam-slab in the same frame also produce different periods and different second-order demands, with no carbon reported \cite{celebi2025}. A review of seismic design and embodied carbon finds that only 17\% of the papers it covers include foundations, and that one source study reports a 19\% rise in A1--A3 carbon when the design acceleration moves from 0.10~g to 0.20~g \cite{krieg2026}. A NIST review states that the structural type with the lowest embodied carbon outside a seismic region may lose that advantage inside one \cite{nist2024}. Floor systems are repeatedly described as one of the most decisive carbon variables, while seismic risk appears mainly as a caveat on load reduction in low-seismicity regions \cite{fang2023}. Studies that do redesign seismic frames either hold the floor fixed \cite{yardimci2026} or do not design the slab at all \cite{mergos2024}. One floor ranking assumes that shear walls would be added to every option, so seismic demand would not change the ranking. That assumption is untested \cite{belizario2025}. A shaped-floor frame that does reach the foundations leaves the lateral system out \cite{feickert2023}.
+
+In the open-access search that set the scope of this study, no paper both sized a thin-shell floor and redesigned the seismic reinforced-concrete frame around it, with ties, levelling, topping and a diaphragm check inside the carbon sum. The search is a documented set of papers, not a proof that no such paper exists. The question that follows is quantitative. How much of a thin-shell floor's A1--A3 saving remains at whole-building level for a GB~50010 and GB~50011 frame across 3 to 8 storeys and design accelerations of 0.05~g to 0.40~g, once the frame is redesigned and the floor's own ties, levelling, topping and diaphragm needs are counted \cite{gb50010,gb50011}?
+
+Three hypotheses were frozen before the family was run.
+
+\begin{quote}
+H1. The whole-building saving is smaller than the floor-level saving but stays positive across the family.
+
+H2. The saving grows with seismic intensity and storey count, because mass reductions compound into a smaller lateral system.
+
+H3. Without a topping, the shell floor cannot be assumed to act as a rigid diaphragm. The topping it needs takes back a measurable share of the saving.
+\end{quote}
+
+A fourth hypothesis, on a surrogate used only as a screen, is stated with the method and is not part of the carbon claim. The verdict rule for H1 calls the result supported only when the whole-building saving is positive and smaller than the floor saving in every frame, and partly supported when it is positive in at least 90\% of frames. H2 is supported only when the rank correlation is positive and significant for both acceleration and storey count in most slices, and the lateral system also lightens as acceleration rises. H3 is supported only when the untopped floor fails in more than half of the frames and the median topping share is at least 5\%.
+
+Before the run, the primary baseline was defined as the lowest-carbon conventional floor that met the code, on the same grid and under the same seismic design. The generator does not search that set. It builds one conventional floor, a 120~mm cast-in-place slab on secondary beams. That fact is Change~C4. It was recorded after the verdicts, and it changes no threshold and no row. A lighter conventional floor, for example a flat slab, a ribbed slab or a voided slab, would lower both savings. Every result below is relative to this 120~mm beam-slab. The comparison is not claimed to be the hardest fair one.
+
+The paper states the coupled benchmark, checks the frame solver and the shell element apart from the thesis building, and then reports the three hypotheses, the dilution from floor to frame, and the formwork reuse at which the A1--A3 saving survives. The analysis is linear-elastic and code-level. It is not a collapse assessment, and it is not a redesign to Eurocode~8 or to ACI~318.
+
+\section{Methodology and coupled parametric benchmark}
+\label{sec:methods}
+
+\subsection{Matrix, geometry and workflow}
+
+Each building is designed twice under the same seismic rules. One design uses the 120~mm beam-slab. The other replaces that slab and its secondary beams with a tied barrel-vault floor, and the frame is sized again for the new mass, the new thrust ties and the diaphragm check. Figure~\ref{fig:workflow} shows the strip and the order of the calculation. The plan is fixed. Transverse spans are 7.2~m, 6.6~m and 7.2~m. Frames are spaced at 7.2~m. The ground storey is 4.55~m and the storeys above it are 3.6~m. Concrete is C40. The site period used in the design spectrum factor is \(T_g = 0.35\)~s. The anchor frame, which supplies the hand-check, is the four-storey case at intensity~7 (0.10~g) and site class~II.
+
+What varies is the storey count, the design acceleration, and the shell variant. Six storey counts, from 3 to 8, and six accelerations, 0.05, 0.10, 0.15, 0.20, 0.30 and 0.40~g, give 36 conventional frames. Shell designs add 36 floor variants and four toppings (0, 40, 50 and 60~mm), so \(36 \times 144 = 5{,}184\) shell rows. The 36 variants are six rise ratios (\(1/8\), \(1/10\), \(1/12\), \(1/15\), \(1/18\), \(1/20\)), three levelling choices (foamed fill, recycled fill, raised floor) and two mesh layouts (one layer or two), paired across the 6.0~m and 6.6~m bays. The run that wrote these rows used seed 20261103.
+
+A frame enters the comparison only when the conventional design is inside the code and at least one shell row is inside the code and passes the diaphragm test. Thirty-three frames meet that test. Three do not. \texttt{s07-p040} is 26.15~m tall and \texttt{s08-p040} is 29.75~m tall, against a 24~m cap at 0.40~g in GB~50011 Table~6.1.1, so both are outside the code and are not analysed. Heights follow \(4.55 + (n-1)\times 3.6\)~m. \texttt{s05-p040} has no passing conventional design: the resize loop stops at its iteration limit. Its shell rows are not used. These three exclusions are counted, not hidden. Confirm Table~6.1.1 in the official copy. Clause numbers in this paper are those recorded for the generator. Confirm each one in the official copy.
+
+The reported unit is one square metre of strip floor, with area equal to the storey count times the sum of the spans times 7.2~m. The analysis is elastic. Nothing in the results is a statement about collapse safety.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig1_workflow_geometry.pdf}
+\caption{Coupled benchmark. (a)~One frame strip. The shell case replaces the 120~mm slab and its secondary beams and keeps the same spans, storey heights and frame spacing. (b)~Each frame is sized to the recorded GB~50011 base-shear and drift rules, analysed with OpenSeesPy, and paired with a CalculiX shell that is checked for buckling and section capacity. Carbon is modules A1--A3, with an A5 formwork term reported separately. The shell pass rule does not include deflection or crack width.}
+\label{fig:workflow}
+\end{figure}
+
+\subsection{Structural model and code rules}
+
+The frame solver is OpenSeesPy 3.8.0.0 \cite{zhu2018}. Members are linear-elastic \texttt{elasticBeamColumn} elements with a linear geometric transformation. Units in the solver are kN, m and s. Joints lie on member centre-lines. There are no rigid offsets. Design actions come from the GB~50011 base-shear method, not from a response-spectrum analysis. A spectrum check and a three-dimensional period are used only for the anchor.
+
+Intensity follows GB~50011 Table~3.2.2: 0.05~g maps to intensity~6, 0.10~g and 0.15~g to intensity~7, 0.20~g and 0.30~g to intensity~8, and 0.40~g to intensity~9. The frequent-earthquake spectral peaks used for those six accelerations are 0.04, 0.08, 0.12, 0.16, 0.24 and 0.32, from Table~5.1.4-1. Storey seismic weight is dead load plus half of the floor live load. The period factor \(\psi_T = 0.7\) is an anchor decision tied to JGJ~3 clause~4.3.17 and is marked unverified against the official copy \cite{jgj3}. The family frames are not designed for wind. Wind appears only in the anchor comparison, from the thesis inputs: basic pressure 0.30~kN/m\textsuperscript{2}, terrain class~B, shape factor 1.3, and the stored height and gust factors. No GB~50009 clause number is added here, because the design notes do not quote one \cite{gb50009}.
+
+Live load in the generator is 2.5~kN/m\textsuperscript{2} on offices and 3.0~kN/m\textsuperscript{2} on corridors. Those values sit 0.5~kN/m\textsuperscript{2} above the author's reading of GB~50009 Table~5.1.1 (office 2.0~kN/m\textsuperscript{2}, office-building corridor 2.5~kN/m\textsuperscript{2}). Confirm that table. Concrete unit weight is 25~kN/m\textsuperscript{3}, recorded against GB~50009 Appendix~A and also marked unverified.
+
+C40 properties used in section design are \(E = 3.25\times 10^{4}\)~MPa, \(f_c = 19.1\)~MPa, \(f_t = 1.71\)~MPa and \(\nu = 0.2\), the last from GB~50010 clause~4.1.5. HRB400 yield strength is 360~N/mm\textsuperscript{2}, from Table~4.2.3-1. Beam flexural steel uses the face moment, an effective depth 50~mm less than the full depth, and \(\gamma_{RE} = 0.75\). Column and beam proportion, minimum steel and the strong-column factors follow the recorded grade rules. The strong-column multipliers are 1.7, 1.5, 1.3 and 1.2 for grades~I to~IV. Grade~I uses 1.2 times the sum of the beam ultimate moments, which is the recorded Change~C2. Interior beam inertia in the analysis model is twice the gross rectangular inertia, the middle-frame T-beam factor from the anchor. Cracked-section stiffness is not a switch. Crack width and deflection under GB~50010 clause~3.4 are not applied.
+
+Columns grow until the axial-compression ratio, the drift and the strong-column check are all inside their limits. One bar arrangement is used for every column. Axial-ratio caps are 0.65, 0.75, 0.85 and 0.90 for grades~I to~IV, from GB~50011 Table~6.3.6. On the 33 passing conventional frames the largest ratio is 0.647 of that frame's own cap, so the cap does not bind the set that is compared. The drift limit is \(1/550\), from Table~5.5.1, applied to the elastic frequent earthquake. The largest drift ratio on those 33 frames is 0.00172, which is \(1/581\). Two of the 33 sit within 10\% of the limit. On the 4,856 shell rows that pass, the largest drift ratio is 0.001811, which is \(1/552\).
+
+The generator's seismic combination is at least 1.3 on gravity and 1.4 on earthquake, from GB~55002 clause~4.3.2 \cite{gb55002}. The anchor, and only the anchor, keeps the thesis factors 1.2 and 1.3, which were printed under GB~50011 clause~5.4.1. Confirm both clauses. The two pairs are not interchangeable, and Section~\ref{sec:verify} keeps them apart.
+
+\subsection{Shell floor, diaphragm and library}
+
+The shell is a singly curved barrel vault between the frame beams, with prestressed ties at 1.2~m and one of the three levelling builds. It replaces the slab and the secondary beams. The ties close the thrust inside the panel. Vertical reactions go to the frame beams. The shell solver is CalculiX~2.23, using the S8R element \cite{dhondt2004}. A library panel is meshed with 16 elements along the span and 4 across the tie bay. Springing~A is fixed in the span and vertical directions. Springing~B is a roller. Supports are translational because the solver expands S8R to solids. The tie force comes from compatibility of the spread, not from a truss element in the deck.
+
+A thickness passes when a bar fits, cover is met, section utilisation is at most 1.0 under uniform ultimate load and under dead plus live load on half the span, membrane stress does not exceed \(f_c\), the linear buckling factor exceeds 1, and the rigid-tie thrust check passes where the fill is not shaped. Section design follows GB~50010 clause~6.2.17, with an accidental eccentricity of at least 20~mm and at least \(t/30\), and with the moment amplified by \(1/(1-1/\lambda)\), where \(\lambda\) is the linear buckling factor. Mesh minimum steel is the larger of 0.15\% and \(45 f_t/f_y\). Cover is 15~mm. There is no separate imperfection reduction. JGJ~22 clause~3.2.9 is the recorded prompt for a stability check, and no cylindrical-shell formula was taken from its chapter~7 \cite{jgj22}. Deflection and crack width are not pass checks.
+
+The diaphragm test is the rule actually run. A floor is treated as rigid when its largest in-plane deflection under the storey seismic force is at most twice the frame storey drift. The files adopt this from ASCE/SEI~7-16 clause~12.3.1.3, because the Chinese clauses that were read, GB~50011 Table~6.1.6 and JGJ~3 clauses~3.6.2 and~5.1.5, give no number for this cast-in-place vault \cite{asce7}. Confirm clause~12.3.1.3 in the ASCE copy. On the 4,856 passing shell rows every row is rigid. The largest ratio of deflection to twice the drift is 0.0113. Inside the 33 compared frames, 1,180 untopped rows pass the structural checks and all 1,180 are rigid. The largest untopped shear-stress ratio to concrete tensile strength is 0.174. That stress is information. Diaphragm strength is not a pass check.
+
+The floor library, separate from the 5,184-row sweep, has 72 cases. All 72 size. Thickness is 70~mm to 100~mm, concrete volume is 0.071~m\textsuperscript{3}/m\textsuperscript{2} to 0.104~m\textsuperscript{3}/m\textsuperscript{2}, and the linear buckling factor is 9.0 to 33.2 (Table~\ref{tab:library}).
+
+\begin{table}[t]
+\centering
+\caption{Shell-floor library by span. Every case sized. The buckling factor is the linear eigenvalue, with no imperfection reduction.}
+\label{tab:library}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccccc@{}}
+\toprule
+Span (m) & Cases & Passing & Thickness (mm) & Concrete (m\textsuperscript{3}/m\textsuperscript{2}) & \(\lambda\) \\
+\midrule
+6.0 & 36 & 36 & 70 to 90 & 0.071 to 0.094 & 11.3 to 33.2 \\
+6.6 & 36 & 36 & 80 to 100 & 0.081 to 0.104 & 9.0 to 29.0 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\subsection{Carbon boundary and the A5 term}
+
+The primary boundary is modules A1--A3 \cite{en15978}. The take-off used for the verdicts is one frame strip, plus plan elements whose size does not depend on the member design, plus frame-beam and column stirrups from the recorded bar rule. Footings, corner columns and joint cores are outside it. So are the ground-floor slab on grade, blinding, stairs, parapets, infill, finishes, laps, anchorages and wastage. Formwork is outside the primary sum. It is the separate A5 sheet in Section~\ref{sec:a5}.
+
+Savings are ratios. For each frame,
+\begin{equation}
+\label{eq:sf}
+S_f = \frac{C_{\mathrm{floor,conv}} - C_{\mathrm{floor,shell}}}{C_{\mathrm{floor,conv}}},
+\end{equation}
+\begin{equation}
+\label{eq:sb}
+S_b = \frac{C_{\mathrm{bldg,conv}} - C_{\mathrm{bldg,shell}}}{C_{\mathrm{bldg,conv}}}.
+\end{equation}
+\(C_{\mathrm{floor}}\) covers the slab or the vault, the ties, the fill or raised floor, the topping and the secondary beams. \(C_{\mathrm{bldg}}\) covers every element in the take-off. The shell row used for a frame is the lowest-carbon row that passes the diaphragm test. In all 33 base rows that topping is 0~mm. The chosen levelling is recycled fill in 27 frames, a raised floor in 5, and foamed fill in 1 (\texttt{s07-p030}, two-layer mesh, rise \(1/18\)). The most common variant, used in 13 frames, is a rise of \(1/12\) with recycled fill and one mesh layer on both bays.
+
+Factors are the base set in Table~\ref{tab:factors}. The concrete and steel rows are GB/T~51366 Table~D.0.1 unless a note says otherwise \cite{gbt51366}. C40 is not a printed row. The value 340~kgCO\textsubscript{2}e/m\textsuperscript{3} is a linear interpolation between the C30 row, 295, and the C50 row, 385. That interpolation is a judgement in the factor file. HPB300 has no row of its own, so the hot-rolled bar row is used. Recycled fill uses the crushed-stone row, which is also a recorded judgement. The foamed-fill factor, 472.7~kgCO\textsubscript{2}e/t, is built as recorded from a cement content of 514.47~kg/m\textsuperscript{3} in an 800~kg/m\textsuperscript{3} mix \cite{yang2025}, multiplied by the ordinary Portland cement row of 735~kgCO\textsubscript{2}e/t. Confirm that cement content in Table~1 of the cited paper. The raised floor, 534.5~kgCO\textsubscript{2}e/t, is stage~A1 from Oval et al., Table~6, with an ecoinvent background rather than GB/T~51366 \cite{oval2023}. At 29~kg/m\textsuperscript{2} that factor is 15.50~kgCO\textsubscript{2}e/m\textsuperscript{2}.
+
+\begin{table}[t]
+\centering
+\caption{Base emission factors. Sensitivity cases replace C40 with the C30 or C50 row, or replace steel with the converter or electric-arc crude-steel row. Pages refer to the copy recorded in the factor file.}
+\label{tab:factors}
+\small
+\begin{tabular}{@{}lllp{5.6cm}@{}}
+\toprule
+Material & Value & Unit & Source as recorded \\
+\midrule
+C30 concrete & 295 & kgCO\textsubscript{2}e/m\textsuperscript{3} & GB/T 51366 Table D.0.1 \\
+C40 concrete & 340 & kgCO\textsubscript{2}e/m\textsuperscript{3} & Interpolation of 295 and 385 \\
+C50 concrete & 385 & kgCO\textsubscript{2}e/m\textsuperscript{3} & Sensitivity only \\
+HRB400, HPB300, ties & 2,340 & kgCO\textsubscript{2}e/t & Hot-rolled bar row \\
+Electric-arc crude steel & 3,030 & kgCO\textsubscript{2}e/t & Sensitivity \\
+Converter crude steel & 1,990 & kgCO\textsubscript{2}e/t & Sensitivity \\
+Recycled fill & 2.18 & kgCO\textsubscript{2}e/t & Crushed-stone row \\
+Foamed fill & 472.7 & kgCO\textsubscript{2}e/t & Yang et al., times cement at 735 \\
+Raised floor & 534.5 & kgCO\textsubscript{2}e/t & Oval et al., Table 6, stage A1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The strip omits the edge frames. The plan notes say the full plan holds 1.3125 times the strip's columns and frame beams per square metre, so leaving the edges out pushes \(S_b\) up. An exploratory rescaling, not a pre-registered case, multiplies lateral carbon by 1.3125. It is reported with the sensitivity results.
+
+The A5 sheet asks how much formwork carbon the whole-building saving can absorb before the shell take-off is no longer below the conventional take-off. The allowance per square metre of strip floor is
+\begin{equation}
+\label{eq:delta}
+\delta = c_{\mathrm{bld}} - s_{\mathrm{bld}}.
+\end{equation}
+A negative \(\delta\) means the shell frame is already heavier before any formwork is added. First-use production and construction factors are taken from Tighnavard Balasbaneh, Sher and Ibrahim: timber 55, plywood 76, plastic 194 and steel 262.9~kgCO\textsubscript{2}e per square metre of formwork \cite{balasbaneh2024}. That paper limits timber and plywood to 7 uses and evaluates plastic and steel at 50 uses. The charge at \(n\) uses is \(F/n\), with the assumption that one square metre of formwork covers one square metre of floor. A vault soffit is larger than the plan area, so this assumption understates a shell mould. The frozen files contain no formwork area. No glass-fibre or CNC-milled mould factor, in kgCO\textsubscript{2}e/m\textsuperscript{2}, was verified, so none is used. The timber factor is conventional timber formwork, not a milled shell mould. Rebuilding \(S_b\) from the rounded carbons moves the fraction by at most about \(6\times 10^{-6}\).
+
+``Below the conventional take-off'' means the shell A1--A3 sum plus \(F/n\) is still below the conventional A1--A3 sum. It does not mean the building emits less than zero.
+
+\subsection{Hypotheses, statistics and the surrogate screen}
+
+\(S_f\) and \(S_b\) were defined before the family was run. H2 uses a Spearman rank correlation of \(S_b\) with acceleration at each fixed storey count, and with storey count at each fixed acceleration. Significance is a permutation test with 10,000 draws, two-sided, at \(\alpha = 0.05\). The smallest exact two-sided probability on \(n\) points is \(2/n!\). For \(n = 6\) that floor is 0.0028. For \(n = 5\) it is 0.017. For \(n = 4\) it is 0.083, so a slice of four frames cannot be called significant at 0.05. Slices with fewer than four frames are not called significant. The acceleration slice at 0.40~g has three frames, because two are outside the height cap and one does not converge.
+
+H4, the screen, compares a surrogate trained on the frozen family with the full analysis. Three models are scored. The verdict uses the best model on a random split. The unseen-storey split holds out whole storey counts. The rule asks for three things at once: an unseen-storey root-mean-square error at least 1.5 times the random-split error, split-conformal coverage between 88\% and 92\% at a nominal 90\%, and the same floor choice as the full analysis in at least 80\% of frames. One or two of the three is a partial result. The surrogate is a screen. It is not the carbon result.
+
+The same three carbon hypotheses are repeated with the concrete factor moved to the C30 or the C50 row, with steel moved to the converter or the electric-arc row, and with the seven grade~I frames removed. A verdict that changes under those cases would be reported as changed.
+
+The sweep record names Python~3.13.17. The environment specified for this machine is Python~3.12. The numbers below are the frozen rows, not a re-run. The dataset used for the verdicts is archived at \url{https://doi.org/10.5281/zenodo.24194144}. The software record is \url{https://doi.org/10.5281/zenodo.23851675}.
+
+\section{Verification, validation and regression testing}
+\label{sec:verify}
+
+The frame element was checked against closed-form solutions before any thesis number was treated as a target. Twelve comparisons, all under 0.5\% relative error, are summarised in Fig.~\ref{fig:verify}a. The cantilever tip displacement and the cantilever base moment match to machine precision. The fixed-end beam moment \(wL^{2}/12\) matches at \(-80\)~kN\(\cdot\)m. A two-storey moment frame matches a direct-stiffness solution that includes axial deformation: the displacement norm is 0.018735843~m and the relative error is \(1.3\times 10^{-14}\), and the fundamental period is 0.45175716~s with a relative error of \(2.1\times 10^{-14}\).
+
+The largest discrepancy is the portal beam-end moment. Slope deflection, which sets the beam chord change to zero, gives \(-48.378\)~kN\(\cdot\)m. OpenSees, at the physical area, gives \(-48.283\)~kN\(\cdot\)m. The absolute relative error is 0.196\%. The beam shortens by about 0.024~mm, and the end moment falls. Joint equilibrium still holds. The same axial shortening explains why a shear building with physical areas is softer than \(12EI/h^{3}\). The shear-building rows in the check put a factor of 10,000 on member area and on beam inertia, which is the inextensible rigid-girder hypothesis behind that formula. With that factor, the fundamental period is 0.428975~s by hand and 0.429009~s in OpenSees (relative error 0.008\%), the roof drift differs by 0.018\%, and the base shear is 210~kN on both sides. The moment-frame rows do not use the factor of 10,000.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig2_verification.pdf}
+\caption{Solver checks, separate from the thesis building. (a)~Absolute relative error of the OpenSeesPy frame against closed-form and direct-stiffness references. The portal beam-end moment is the largest, at 0.196\%. (b)~CalculiX displacement divided by the MacNeal and Harder reference, 0.3024 for the Scordelis--Lo roof and 0.0940 for the pinched hemisphere. At 16 elements per side the ratios are 0.9984 and 0.9965.}
+\label{fig:verify}
+\end{figure}
+
+The shell element is checked on the MacNeal and Harder set \cite{macneal1985}. The roof problem is the Scordelis and Lo barrel vault \cite{scordelis1964}. Normalisation uses the reference displacements stored for that card, 0.3024 for the roof and 0.0940 for the pinched hemisphere. A deep-shell value of 0.3086 is stored beside them and is not the value used for the ratio. At 4, 8 and 16 elements per side the hemisphere ratios are 0.7769, 0.9906 and 0.9965. The roof ratios are 1.0028, 0.9985 and 0.9984. The production mesh uses 16 elements along the span.
+
+These checks do not make the thesis building a published frame from another author. The thesis comparison is a separate account, against the author's own undergraduate calculations \cite{hasib2023}. The public targets and the flags are in the repository. The differences that remain have causes on the hand-calculation side, and in one load-combination choice. They are not a centre-line error and they are not a missing rigid zone. The solver uses centre-line joints with no rigid offsets, which is the geometry of the hand analysis. Slab amplification is in the model, as the factor of 2.0 on beam inertia.
+
+The hand lateral stiffness is a D-value, \(D = \alpha_c \times 12 i_c / h^{2}\). OpenSees is an Euler--Bernoulli element with joint equilibrium. The printed stiffness ratios in the thesis table are not reproducible from the section stiffnesses, and one printed coefficient is 1.02, which cannot occur for that coefficient. One ground column differs by 0.3\% to 1\% on a hand recalculation. Dead-load outliers above 10\% are traced to axial shortening, which the hand method leaves out, and to a joint imbalance in the thesis table.
+
+Wind drifts in the thesis are not \(V/\sum D\). Read backwards, the printed drifts imply four storey stiffnesses, 54,705, 35,088, 42,804 and 10,106~N/mm, and three of those storeys are the same storey. No single elastic frame can match all four drifts. Table~\ref{tab:anchor} records model drifts 45.5\% to 87.4\% smaller than the printed drifts. The anchor also keeps the printed roof wind force, which uses a full storey height above the roof.
+
+Live-load tables in the thesis contain arithmetic faults. Twenty-six of 40 live-load beam-end moments differ by more than 10\%, and the median absolute difference is 28.50\%. Dead load is closer: 11 of 40 above 10\%, median absolute difference 4.25\%. The seismic combination is the remaining systematic gap. The thesis prints 1.2 on gravity and 1.3 on earthquake. The family generator uses at least 1.3 and 1.4. The anchor reproduces the thesis pair, so the anchor comparison is not quietly updated to the later factors. Bare-frame base shear is 214.75~kN against the printed 264.77~kN, a difference of \(-18.9\%\). The bare two-dimensional period is 0.698~s and the three-dimensional period is 0.622~s. With \(\psi_T = 0.7\) the period used in design is 0.489~s and the base shear is 296.04~kN, which is 11.8\% above the printed shear. A reader who wants the thesis factors and a reader who wants the later code factors are looking at two different columns of the same study. Both are identified.
+
+\begin{table}[t]
+\centering
+\caption{Anchor frame against the undergraduate hand calculations. A difference here is not the closed-form error in Fig.~\ref{fig:verify}. Wind drifts fail \(V/\sum D\) on the thesis side. The bare-frame shear uses the thesis combination, not the family factors 1.3 and 1.4.}
+\label{tab:anchor}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.5cm}ccY@{}}
+\toprule
+Check & Targets & Above 10\% & Result \\
+\midrule
+Dead-load beam-end moments & 40 & 11 & Median absolute difference 4.25\% \\
+Live-load beam-end moments & 40 & 26 & Median absolute difference 28.50\% \\
+Wind storey drift & 4 & 4 & Model 45.5\% to 87.4\% stiffer \\
+Bare-frame base shear & 1 & 1 & 214.75 kN against 264.77 kN (\(-18.9\%\)). \(T_1\) is 0.698 s in two dimensions and 0.622 s in three. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The regression suite on the commit that precedes the closure notes is 287 passed tests in 66.27~s. The new closure checks sit outside that suite, so they are not part of the 287. The suite covers the thesis targets, the anchor, the shell benchmarks, the diaphragm, the family arithmetic and the verdict tables. It does not replace the closed-form frame check, and the closed-form check does not forgive the thesis wind table.
+
+\section{Results}
+\label{sec:results}
+
+\subsection{Anchor frame breakdown}
+\label{sec:anchor}
+
+Figure~\ref{fig:waterfall} is one frame, the four-storey building at 0.10~g. It is the anchor intensity and the anchor height. It is not the median of the 33. The figure labels the conventional take-off at 102.1~kgCO\textsubscript{2}e/m\textsuperscript{2} and the shell take-off at 95.7~kgCO\textsubscript{2}e/m\textsuperscript{2}, and it labels the saving 6.2\%. The building table lists the same frame at 6.22\%. The two statements are the same result at the rounding of the plotted totals.
+
+The labelled steps show where the 6.2\% comes from. Removing the slab floor takes off 57.6~kgCO\textsubscript{2}e/m\textsuperscript{2}. Shell concrete puts back 33.8, mesh 7.8, ties 5.1, and fill or a raised floor 0.7. Topping is 0. Beams put back 3.9. Columns put back 0.02. On this frame the columns barely move. The saving is the floor exchange, reduced by the ties, the mesh and a small increase in the beams. That pattern is the anchor. It is not the pattern of the grade~I tails in Section~\ref{sec:h1}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{anchor_waterfall.pdf}
+\caption{Anchor frame only: four storeys at 0.10~g, modules A1--A3, in kgCO\textsubscript{2}e per square metre of floor. The labelled whole-building saving is 6.2\% (6.22\% in the building table). The median of the 33 frames is 5.66\%, reported in Section~\ref{sec:h1}. The comparator is the 120~mm beam-slab, not a searched minimum-carbon slab.}
+\label{fig:waterfall}
+\end{figure}
+
+\subsection{Whole-building savings and the three hypotheses}
+\label{sec:h1}
+
+H1 is partly supported. On the 33 frames, \(S_b\) is positive in 32 (97\%). The median is 5.66\% (the stored fraction is 0.0566346). The minimum is \(-0.33\%\), on \texttt{s05-p030}. The maximum is 30.68\%, on \texttt{s08-p030}. The interquartile range is 4.25\% to 7.72\%. The rule for ``supported'' wanted a positive saving on every frame. One negative frame blocks that word. The 90\% rule for ``partly supported'' holds. \(S_b\) is below \(S_f\) in 27 of the 33 frames. In the other six the floor saving itself is negative, so the whole-building saving is not the smaller of the two. Those six frames are \texttt{s03-p040}, \texttt{s05-p030}, \texttt{s06-p030}, \texttt{s06-p040}, \texttt{s07-p030} and \texttt{s08-p030}. Five of the six still have \(S_b > 0\).
+
+\(S_f\) is positive in 27 of 33. Its median is 14.3\% (stored 0.143377). Its range is \(-62.9\%\) to 17.8\%. The extreme floor penalty is \texttt{s07-p030}, where the chosen shell is the foamed-fill variant and \(S_f = -62.9\%\), while \(S_b\) on that same frame is \(+17.3\%\). Floor carbon and frame carbon move in opposite directions there. Figure~\ref{fig:h1} plots the two savings against each other. Points above the diagonal have a whole-building saving larger than the floor saving. The grade~I points are marked because they are the mechanism of the tail, not a second population of ordinary frames.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{verdict_h1.pdf}
+\caption{Floor-level saving \(S_f\) against whole-building saving \(S_b\) for the 33 frames. The comparator, called the conventional design on this figure, is the 120~mm cast-in-place beam-slab. Filled and open markers separate seismic grade~I (7 frames) from grades~II to~IV (26 frames). The diagonal is \(S_b = S_f\).}
+\label{fig:h1}
+\end{figure}
+
+H2 is not supported. \(S_b\) rises with design acceleration, on a positive and significant Spearman correlation, in 0 of 6 storey slices. It rises with storey count in 1 of 6 acceleration slices. That one slice is 0.05~g, with \(\rho = 0.943\) and \(p = 0.0175\). The median rank correlation is \(-0.136\) against acceleration and \(-0.143\) against storey count. The lateral-system saving against acceleration is positive and significant in 0 of 6 slices. Figure~\ref{fig:h2} shows why a trend line would be the wrong summary. By storey count the median \(S_b\) is 6.58\%, 4.04\%, 5.53\%, 6.02\%, 5.90\% and 5.66\% for 3 to 8 storeys. By acceleration it is 5.77\%, 6.16\%, 5.80\%, 4.16\%, 5.93\% and 7.72\%, and the last of those has only three frames. There is no compound growth of the kind H2 stated.
+
+H3 is not supported. Untopped floors fail the diaphragm rule in 0 of 33 frames and in 0 of 1,180 passing untopped variants. The minimum topping is 0~mm in every compared frame, so the topping share \(R\) has median 0 and maximum 0. The hypothesis expected a topping, and a measurable give-back. The elastic uncracked model does not require one. That is a statement about this diaphragm test. It is not a statement that a cracked vault would pass the same test.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{verdict_h2.pdf}
+\caption{Whole-building saving \(S_b\), in percent, for each comparable frame. Empty cells are the three frames with no valid pair. Grade~I frames are outlined. The colour scale is clipped at 12\%, so 17.3\% and 30.7\% are printed rather than coloured. The grid does not rise with acceleration or with storey count.}
+\label{fig:h2}
+\end{figure}
+
+The 17.3\% and 30.7\% values are a column-size result, not a storey-count result. \texttt{s07-p030} and \texttt{s08-p030} are grade~I, both at 0.30~g, and both have conventional columns of 1,300~mm. Seven of the 33 frames are grade~I. Their conventional column sides are 750~mm (\texttt{s07-p020} and \texttt{s08-p020}), 850~mm (\texttt{s03-p040}), 950~mm (\texttt{s04-p040}), 1,200~mm (\texttt{s06-p040}) and 1,300~mm (the two frames above). Dropping those seven leaves 26 frames, of which 25 are positive. The median \(S_b\) is 5.65\%. The maximum is 9.6\%. The minimum is still \(-0.33\%\), because \texttt{s05-p030} is not grade~I. The median hardly moves. The tail does. The generator grows grade~I columns when no bar layout fits inside the axial-ratio and detailing rules. Part of the 17.3\% and 30.7\% may be that discrete jump, rather than a smooth mass saving. The paper reports both the 33-frame median, 5.66\%, and the median with grade~I removed, 5.65\%.
+
+Table~\ref{tab:verdicts} collects the four verdicts. None of H1, H2 or H3 changes when the factor cases of Section~\ref{sec:sens} are substituted.
+
+\begin{table}[t]
+\centering
+\caption{Pre-registered verdicts on the base factors, grade~I included. ``Same under sensitivity'' means the word of the verdict is unchanged for the C30, C50, converter-steel and electric-arc cases.}
+\label{tab:verdicts}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}llYc@{}}
+\toprule
+Hypothesis & Verdict & Evidence on the 33 frames & Stable \\
+\midrule
+H1 & Partly supported & \(S_b > 0\) in 32 of 33. Median 5.66\% (minimum \(-0.33\%\), maximum 30.68\%). \(S_b < S_f\) in 27 of 33. & Yes \\
+H2 & Not supported & Positive and significant slices: \(S_b\) against acceleration in 0 of 6, against storeys in 1 of 6. & Yes \\
+H3 & Not supported & Untopped floors failing the diaphragm rule: 0 of 33 frames and 0 of 1,180 variants. Median topping share 0. & Yes \\
+H4 & Partly supported & Error ratio 2.27, which clears 1.5. Coverage 73.3\%, which misses 88\% to 92\%. Same floor choice in 31 of 33, which clears 80\%. & Yes \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Floor-only and whole-building savings}
+\label{sec:split}
+
+The dilution is the main result, and it is not the same thing as a negative saving. The median floor saving is 14.3\%. The median whole-building saving is 5.66\%. Figure~\ref{fig:split} splits each frame into a floor term and a lateral-system term, in kgCO\textsubscript{2}e/m\textsuperscript{2}, both measured against the 120~mm beam-slab. The median floor term is a saving of 8.26~kgCO\textsubscript{2}e/m\textsuperscript{2}. The median lateral term is a penalty of 2.53~kgCO\textsubscript{2}e/m\textsuperscript{2} (the stored median is \(-2.529\)). The lateral system is heavier in the middle of the set, not lighter. Its range is \(-5.34\) to \(+83.2\)~kgCO\textsubscript{2}e/m\textsuperscript{2}, where a positive sign means the shell frame's columns and frame beams are lighter. The positive extreme is the grade~I column jump. Ties, levelling and topping sit inside the floor term. They are not drawn as separate bars.
+
+\(S_b\) can stay positive while \(S_f\) is negative, which is what five of the six negative-floor frames do. The foamed-fill choice on \texttt{s07-p030} is the clearest case: the floor gets worse and the columns get so much smaller that the building still saves 17.3\%. Reading either number alone would mis-state the frame. H2 expected the lateral term to improve as acceleration rose. It does not, except in the frames where a column side jumps by a whole step.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{verdict_split.pdf}
+\caption{Saving against the conventional design, in kgCO\textsubscript{2}e per square metre. The conventional design is the 120~mm cast-in-place beam-slab on secondary beams (Change~C4), not a flat slab and not the lowest-carbon code-compliant floor in the pre-registration. Each frame has a floor term and a lateral-system term. Grade~I frames are marked~(I).}
+\label{fig:split}
+\end{figure}
+
+\subsection{Sensitivity and the surrogate screen}
+\label{sec:sens}
+
+Figure~\ref{fig:sensitivity} repeats the whole-building saving under the factor cases. The median \(S_b\) moves from 4.95\%, when steel is the electric-arc row at 3,030~kgCO\textsubscript{2}e per tonne, to 6.09\%, when concrete is the C50 row at 385~kgCO\textsubscript{2}e per cubic metre. C50 concrete and electric-arc steel make all 33 values of \(S_b\) positive. Converter steel and C30 concrete keep 32 of 33 positive. The words of H1, H2 and H3 do not change. Dropping grade~I, shown on the same figure, leaves 25 of 26 positive and pulls the upper quartile down with the tail. The median stays at 5.65\%.
+
+The edge-frame bound is exploratory. With lateral carbon multiplied by 1.3125, 32 of 33 frames stay positive, the median \(S_b\) is 4.13\%, the minimum is \(-0.29\%\) and the maximum is 32.36\%. The sign pattern holds. The median is smaller, which is the expected direction if the strip has been under-counting the columns and the frame beams.
+
+The surrogate agrees with the full analysis on 31 of the 33 frames and disagrees on 2 (Fig.~\ref{fig:surrogate}). Agreement by held-out storey count is 100\%, 83\%, 80\%, 100\%, 100\% and 100\% for 3 to 8 storeys. The two disagreements are one four-storey frame and one five-storey frame. An always-shell rule scores 32 of 33, which is 97\%, so agreement alone is a weak test. The error test goes the other way. Unseen-storey root-mean-square error is 25.62~kgCO\textsubscript{2}e/m\textsuperscript{2} against 11.30~kgCO\textsubscript{2}e/m\textsuperscript{2} on a random split, a ratio of 2.27, above the threshold of 1.5. Pooled conformal coverage on unseen storeys is 73.3\% against a nominal 90\%, and the folds run from 56.1\% to 87.1\%. Coverage misses the 88\% to 92\% band. H4 is therefore partly supported: the error ratio and the floor choice meet their thresholds, and the interval does not. Shell surrogates and frame surrogates published elsewhere are gravity models or Eurocode frame models without this floor swap \cite{pollet2025,mergos2022,lyu2025}. They are cited as neighbouring tools, not as a check on these 33 decisions.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{verdict_sensitivity.pdf}
+\caption{Whole-building saving under the base factors and under one-at-a-time factor changes. Markers show the median and the interquartile range. The counts are frames with \(S_b > 0\). The last column drops the seven grade~I frames.}
+\label{fig:sensitivity}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{surrogate_decision.pdf}
+\caption{Surrogate screen, not the carbon result. (a)~Saving from the full analysis against saving from the surrogate. Thirty-one frames receive the same floor choice and two do not. (b)~Agreement when a whole storey count is held out of training. The always-shell rule scores 97\%. The decision threshold used for H4 is 80\%.}
+\label{fig:surrogate}
+\end{figure}
+
+\subsection{A5 formwork break-even}
+\label{sec:a5}
+
+The allowance \(\delta\) in Eq.~\eqref{eq:delta} is the whole-building A1--A3 gap, in kgCO\textsubscript{2}e per square metre of strip floor, before formwork wipes it out. Across the 33 frames the median allowance is 6.35. The smallest positive allowance is 3.92, on \texttt{s03-p030}. The frame that already loses, \texttt{s05-p030}, has \(\delta = -0.50\). The grade~I tails are far above the median: 46.72 on \texttt{s07-p030} and 82.78 on \texttt{s08-p030}. Figure~\ref{fig:a5} plots the allowances with those two tails off the scale, and it plots the reuse at which each material's \(F/n\) fits inside the allowance.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig_a5_formwork.pdf}
+\caption{A5 formwork on the frozen 33 frames. (a)~Allowance \(\delta\) before the whole-building saving disappears. The median is 6.35~kgCO\textsubscript{2}e/m\textsuperscript{2}. \texttt{s05-p030} is already negative. The grade~I allowances 46.72 and 82.78 are printed and plotted off this scale. (b)~Share of the 32 saving frames that remain below the conventional A1--A3 take-off after \(F/n\) is added. At the published 7-use life, timber keeps 9 of 32 and plywood keeps 5 of 32. The tightest positive frame needs 50 plastic uses or 68 steel uses.}
+\label{fig:a5}
+\end{figure}
+
+Table~\ref{tab:a5} gives the counts. At one use, timber and plywood leave 1 of the 33 frames below the conventional take-off. That frame is \texttt{s08-p030}, the 30.7\% grade~I case. Plastic and steel leave none. Of the 32 frames that save carbon before formwork, one use therefore erases 31 for timber and for plywood, and all 32 for plastic and for steel. At the 7 uses published for timber and plywood, 9 of those 32 frames can absorb timber and 5 can absorb plywood. Counts past 7 uses for those two materials assume that one mould is spread further than the source paper allows.
+
+At the tightest positive allowance, 3.92~kgCO\textsubscript{2}e/m\textsuperscript{2}, the reuse counts are 15 for timber, 20 for plywood, 50 for plastic and 68 for steel. At a mid-range allowance the same materials need 9, 12, 30 and 41 uses. Plastic at its published evaluation of 50 uses covers all 32 saving frames. Steel at 50 uses covers 26 of the 33 frames, and 6 frames need more than that life. Full coverage of the 32 saving frames needs 68 steel uses, which is above the 50 uses at which the source paper evaluates steel. The sheet is exploratory. It is not a new structural analysis, and it is not a claim that a shell mould has the same contact area as a flat soffit.
+
+\begin{table}[t]
+\centering
+\caption{Formwork break-even on the frozen rows. The upper block is the allowance \(\delta\). The lower block counts how many of the 33 frames still sit below the conventional A1--A3 take-off after \(F/n\) is added. Timber and plywood are published for 7 uses.}
+\label{tab:a5}
+\small
+\begin{tabular}{@{}lrl@{}}
+\toprule
+Quantity & Value & Frame \\
+\midrule
+Already above the conventional take-off & \(\delta = -0.50\) & \texttt{s05-p030} \\
+Tightest positive allowance & 3.92 kgCO\textsubscript{2}e/m\textsuperscript{2} & \texttt{s03-p030} \\
+Median allowance, 33 frames & 6.35 kgCO\textsubscript{2}e/m\textsuperscript{2} & \\
+Grade I tail & 46.72 kgCO\textsubscript{2}e/m\textsuperscript{2} & \texttt{s07-p030} \\
+Grade I tail & 82.78 kgCO\textsubscript{2}e/m\textsuperscript{2} & \texttt{s08-p030} \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.8em}
+
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Material & 1 use & 5 uses & 10 uses & 20 uses & 50 uses \\
+\midrule
+Timber (55 kgCO\textsubscript{2}e/m\textsuperscript{2}) & 1 & 5 & 24 & 32 & 32 \\
+Plywood (76) & 1 & 3 & 9 & 32 & 32 \\
+Plastic (194) & 0 & 2 & 3 & 7 & 32 \\
+Steel (262.9) & 0 & 1 & 2 & 3 & 26 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Discussion, code generalisability and limitations}
+\label{sec:discussion}
+
+The thin-shell floor pays, on this plan and against this 120~mm slab, when two conditions hold together. The floor exchange has to be large enough to survive the ties and the mesh, and the frame must not need a heavier lateral system to carry the same drift and the same axial-ratio rules. On the anchor those conditions produce a 6.2\% whole-building saving, with columns almost unchanged. Across the 33 frames the typical saving is the 5.66\% median, and the lateral system is slightly heavier, not lighter. The large percentages appear when a grade~I conventional column sits on a discrete size that the shell case can leave. A designer who wants the median, rather than the tail, should not plan on a 1,300~mm column jump. The practical case is the ordinary frame, where the saving is a few percent of the structural A1--A3 sum, and only if the formwork is reused.
+
+Formwork decides whether that few percent is real. Single-use timber or plywood keeps one frame. Single-use plastic or steel keeps none. A 7-use timber or plywood mould, which is the life in the source study, keeps a minority of the saving frames. A reusable plastic mould at 50 uses, or a steel mould at 68 uses, is what covers the set. The 68 uses sit beyond the 50-use evaluation in that study, and the contact-area assumption is already favourable to the shell, because a vault soffit is larger than the floor plan. A CNC-milled or glass-fibre shell mould is not given a factor here. Until a verified factor of that kind exists, the A5 result should not be read as a construction method for a one-off vault.
+
+The same mechanism is visible in the literature, with different baselines. Shell papers that report savings of 50\% and more compare a vault with a flat slab and stop at the bay \cite{hawkins2020,oval2023,jayasinghe2022}. This study's floor median, 14.3\%, is already much smaller, because the conventional floor is a 120~mm slab on beams rather than a long-span flat slab. The further drop to 5.66\% is the frame. Other shell and rib studies that stay at element scale, including a reconfigurable fan shell and an adaptive ribbed slab, do not answer that frame question \cite{nuh2025,reksowardojo2023}. Sensitivity work on multi-storey carbon finds that floors and layout dominate, and it does not contain a seismic case \cite{gauch2023}. The present median says the floor still matters, and that the seismic resize can give the saving back.
+
+Table~\ref{tab:codes} maps the rules that were actually enforced onto Eurocode~8 \cite{en1998} and onto ACI~318 \cite{aci318} with ASCE~7-16. The map is qualitative and quantitative. It is not a second design. No Eurocode~8 frame was run. No ACI~318 frame was run. No ASCE~7 frame was run. A saving from this GB sweep is not a Eurocode result and not an ACI result.
+
+The drift comparison is the clearest mismatch. The limit used here is \(1/550\) on the elastic frequent-earthquake drift. EN~1998-1 clause~4.4.3.2 limits a damage-limitation drift \(d_r \nu\), at 0.005, 0.0075 or 0.010 times the storey height according to the non-structural class. That is a different combination and a different return period. ASCE~7-16 Table~12.12-1 limits inelastic design drift, at \(0.020 h_{sx}\) or \(0.025 h_{sx}\) for Risk Category~I or~II, depending on the row. A frame that sits at \(1/581\) under the Chinese frequent earthquake is not thereby inside either of those limits.
+
+The axial cap is also a different ratio. Grade~I to grade~IV caps of 0.65 to 0.90 are applied to the Chinese concrete strength used in the generator. EN~1998-1 clause~5.4.3.2.1(3)P caps the DCM normalised axial force at 0.65 on \(f_{cd}\), which is not the same stress. The DCH clause was not read for this table, so it is not quoted. ACI~318-19 Table~22.4.2.1 caps the nominal strength of a tied column at \(0.80 P_0\), which is an accidental-eccentricity strength cap, and clause~18.7.5 tightens the hoops when the axial force exceeds \(0.3 A_g f'_c\). None of these was substituted into the resize loop. The seven grade~I frames, and the 1,300~mm columns, are GB categories. They do not map onto a ductility class that was designed here.
+
+The diaphragm test is the one imported rule. It is ASCE/SEI~7-16 clause~12.3.1.3, used because the Chinese clauses that were read do not give a deflection ratio for this vault. An EN~1998-1 diaphragm check was not run. Height limits in ASCE~7-16 Table~12.2-1 were not applied. The 24~m cap that removes \texttt{s07-p040} and \texttt{s08-p040} is the GB cap at 0.40~g.
+
+\begin{table}[H]
+\centering
+\caption{Rules enforced in the GB sweep, set beside the Eurocode~8 and ACI/ASCE clauses that a reader might treat as equivalents. No frame was redesigned to those clauses. Confirm every clause in the official copy.}
+\label{tab:codes}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\setlength{\abovecaptionskip}{4pt}
+\setlength{\belowcaptionskip}{2pt}
+\renewcommand{\arraystretch}{0.96}
+\begin{tabularx}{\textwidth}{@{}lYYY@{}}
+\toprule
+Rule & GB value used & EN 1998-1:2004 & ACI 318-19 / ASCE 7-16 \\
+\midrule
+Elastic drift &
+\(1/550\). GB 50011-2010 Table 5.5.1. Frequent earthquake. Elastic. &
+Clause 4.4.3.2. Damage-limitation drift \(d_r\nu\), at \(0.005h\), \(0.0075h\) or \(0.010h\). Not an elastic frequent-earthquake drift. &
+ASCE 7-16 Table 12.12-1. Inelastic design drift, \(0.020h_{sx}\) or \(0.025h_{sx}\) for Risk Category I or II. \\
+\addlinespace
+Height cap &
+Table 6.1.1. At 0.40~g the cap used here is 24~m. \texttt{s07-p040} is 26.15~m and \texttt{s08-p040} is 29.75~m. Both are outside the code. &
+No 24~m substitute was applied, and none is quoted. &
+ASCE 7-16 Table 12.2-1 height limits were not applied. \\
+\addlinespace
+Column axial cap &
+Table 6.3.6. Caps 0.65, 0.75, 0.85 and 0.90 for grades I to IV. On the 33 passing frames the largest ratio is 0.647 of that frame's cap. &
+Clause 5.4.3.2.1(3)P, DCM. \(\nu_d = N_{Ed}/(A_c f_{cd}) \le 0.65\). The stress is \(f_{cd}\), not the GB \(f_c\). The DCH clause was not quoted. &
+ACI 318-19 Table 22.4.2.1. For ties, \(P_{n,\max} = 0.80P_0\). Clause 18.7.5 tightens hoops when \(P_u > 0.3A_g f'_c\). \\
+\addlinespace
+Seismic grade &
+Table 6.1.2, by intensity and height. Seven of the 33 frames are grade I. &
+Clause 5.2.1 names DCL, DCM and DCH. No grade was mapped onto those classes. &
+ACI 318 Chapter 18 ordinary, intermediate and special moment frames, from the seismic design category. Not assigned here. \\
+\addlinespace
+Diaphragm &
+No GB number was used. Table 6.1.6 and JGJ 3 clauses 3.6.2 and 5.1.5 were read as giving no ratio for this vault. &
+No EN 1998-1 diaphragm check was run. &
+The test that was run is ASCE/SEI 7-16 clause 12.3.1.3: rigid if in-plane deflection is at most twice the storey drift. \\
+\addlinespace
+Combination &
+At least 1.3 on gravity and 1.4 on earthquake (GB 55002 clause 4.3.2) in the family. The anchor keeps the thesis factors 1.2 and 1.3. &
+No EN 1990 or EN 1998-1 combination was extracted or run. &
+No ASCE 7 load combination was extracted or run. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Several limits follow directly from the design of the benchmark, and each one bounds a sentence above.
+
+The baseline is one floor. Change~C4 means the 14.3\% and the 5.66\% are savings against a 120~mm beam-slab, not against the best conventional floor a designer might choose. A flat slab, a ribbed slab or a voided slab could close the gap or reverse it. The paper does not claim otherwise.
+
+The carbon boundary is A1--A3 for the structure in the strip. Footings are omitted. So are modules~B, C and D, and any glass-fibre or CNC mould. Foundations were about 23\% of structural carbon in the project set cited in the introduction, so a footing redesign could move the saving in either direction. The edge-frame bound of 1.3125 is the only quantitative hint in the files, and it is exploratory: the median falls from 5.66\% to 4.13\% and the sign pattern remains. Transport, site energy and end of life are not in the primary sum. The Zhang damper study, which uses GB/T~51366 factors on GB~50011 frames and reports an average carbon reduction of 17.4\%, counts transport and site energy as well, and it does not vary the floor \cite{zhangL2026}. Its percentage is not an A1--A3 shell result.
+
+The shell is linear-elastic. Buckling factors of 9 and above are eigenvalues of the perfect mesh. There is no imperfection reduction, no geometric nonlinearity in the production sizing, and no crack-width or deflection check. A vault that passes here can still fail GB~50010 clause~3.4. The diaphragm conclusion is the same kind of limit. Untopped shells pass an elastic stiffness test with a large margin. Strength of that diaphragm is not checked, and a cracked shell was not analysed. H3 is ``not supported'' for this model. It is not a finding that toppings are unnecessary in a finished building.
+
+One frame at 0.40~g, \texttt{s05-p040}, did not converge. It is excluded, together with the two frames that exceed the height cap. The 0.40~g slice therefore has three frames, and it cannot carry a storey-count correlation. The family is one plan, one site period, one concrete grade in the base case, and office loads. It is a controlled sweep. It is not a sample of buildings, and the median is not a population estimate.
+
+The thesis comparison should be read as an audit of a hand calculation, not as an external benchmark. The external benchmarks are the portal, the shear building, the two-storey direct-stiffness frame, and the MacNeal and Harder shells. They pass at the errors stated in Section~\ref{sec:verify}. The thesis wind drifts do not correspond to one elastic frame. Using them as a calibration target would have forced the solver off the closed-form solution.
+
+\section{Conclusions}
+\label{sec:conclusions}
+
+Five numbers are the result of the coupled benchmark. Each one is relative to the 120~mm beam-slab and to modules A1--A3, unless the sentence names formwork.
+
+The median floor-only saving is 14.3\%. The median whole-building saving is 5.66\%. The saving is positive in 32 of 33 frames. The range is \(-0.33\%\) to 30.68\%. H1 is partly supported, because one frame is negative.
+
+The upper tail is two grade~I frames whose conventional columns are 1,300~mm. Those frames save 17.3\% at seven storeys and 0.30~g, and 30.7\% at eight storeys and 0.30~g. Removing the seven grade~I frames leaves the median at 5.65\% and cuts the maximum to 9.6\%. The anchor frame itself, four storeys at 0.10~g, saves 6.2\%, with almost no change in the columns.
+
+H2 is not supported. The saving does not grow with design acceleration or with storey count. The median lateral system is 2.53~kgCO\textsubscript{2}e/m\textsuperscript{2} heavier, not lighter. H3 is not supported. Untopped shells pass the diaphragm test in all 33 frames, so the topping share is zero under that elastic check.
+
+One use of formwork erases the saving on 31 of the 32 frames for timber and for plywood, and on all 32 for plastic and for steel. At the published 7-use life, timber keeps 9 of 32 and plywood keeps 5 of 32. Covering all 32 saving frames needs 50 plastic uses or 68 steel uses. The second of those exceeds the 50 uses at which steel was evaluated in the source study.
+
+The figures are for this GB~50011 frame, this baseline and this boundary. No Eurocode~8 redesign was run, and no ACI~318 redesign was run. A different conventional floor, a footing, or a shell-mould factor would change the percentages. The solver checks, the 287 tests and the frozen rows are what make the percentages reproducible. They do not widen the boundary.
+
+\section*{CRediT authorship contribution statement}
+
+Syed Nafiz Reja Hasib: Conceptualization, Methodology, Software, Validation, Formal analysis, Investigation, Data curation, Writing - original draft, Writing - review and editing, Visualization.
+
+\section*{Declaration of competing interest}
+
+The author declares that he has no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+\section*{Funding}
+
+This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
+
+\section*{Declaration of generative AI and AI-assisted technologies in the writing process}
+
+During the preparation of this work the author used a generative-AI assistant to draft text from the author's verified project records. The author reviews the text and owns every sentence and every number. The author takes full responsibility for the content of the publication.
+
+\section*{Data availability}
+
+The dataset that contains the frozen frames and the verdicts is archived at \url{https://doi.org/10.5281/zenodo.24194144} (version 0.4.0). The software record is \url{https://doi.org/10.5281/zenodo.23851675}. Code and result files are available at \url{https://github.com/syednafizreja/ShellBench}.
+
+\clearpage
+\bibliographystyle{elsarticle-num}
+\bibliography{refs}
+
+\end{document}
