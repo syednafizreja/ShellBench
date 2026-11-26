@@ -627,3 +627,8 @@ Decided 25 Oct 2026 by the AI assistant under my hand-over ("I let you decide fo
 - L5 Talk or webinar: after 13 Dec, free venues only, using the Paper 1 preprint.
 - LinkedIn: 25 Oct sharing rule holds until the Paper 1 preprint is public; then posts may link the preprint, repo and dataset DOI.
 Compliance: sources - none new. AI use - The AI assistant made these impact decisions under my standing hand-over and recorded them. Numbers - hour estimates only, (judgement). Data - nothing confidential. Repo - branch day07-impact-decisions, PR merged.
+
+## 27 Nov 2026 - JoBE submission audit
+
+Done: clause checklist and Editorial Manager files are in paper/submission/. The flat package compiled with Tectonic 0.17.0. The PDF is 33 pages and has no document-information date. results/ was not edited.
+Open: confirm the clauses in paper/submission/CLAUSE_CHECKLIST.md against the official copies before upload.

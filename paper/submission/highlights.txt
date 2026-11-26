@@ -1,0 +1,4 @@
+Median whole-building A1-A3 saving is 5.66%, against 14.3% floor-only.
+The saving is positive in 32 of 33 frames and does not grow with intensity.
+The 30.7% tail is a grade-I frame with 1,300 mm conventional columns.
+One formwork use removes the saving. Plastic needs 50 uses and steel 68.

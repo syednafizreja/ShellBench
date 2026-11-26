@@ -1,0 +1,20 @@
+Dear Editors-in-Chief,
+
+Please consider the manuscript "Whole-Building Embodied Carbon of Thin-Shell Floors in Seismic Reinforced Concrete Frames: A Coupled Parametric Benchmark and Formwork Sensitivity Study" for publication in the Journal of Building Engineering.
+
+The study asks how much of a thin-shell floor's module A1-A3 saving remains once the seismic reinforced-concrete frame is redesigned around it. Thirty-six frames, from 3 to 8 storeys and from 0.05 g to 0.40 g, are sized to GB 50010 and GB 50011 and paired with a library of tied barrel-vault floors. Thirty-three frames are comparable, after two height exclusions and one frame that does not converge. The comparator is one 120 mm cast-in-place beam-slab. That choice is a recorded change from the pre-registered search over conventional floors.
+
+The median floor-only saving is 14.3%. The median whole-building saving is 5.66%, and 32 of the 33 frames are positive. The upper tail is a grade-I column mechanism: two frames at 0.30 g, with conventional columns of 1,300 mm, save 17.3% and 30.7%. Leaving out the seven grade-I frames leaves the median at 5.65%. The saving does not grow with design acceleration or with storey count, and untopped shells pass the diaphragm check used here, so those two hypotheses are not supported.
+
+An A5 term uses published first-use formwork factors. One use removes the saving on 31 of the 32 frames that had saved carbon, for timber and for plywood, and on all 32 for plastic and for steel. Covering every saving frame needs plastic reused 50 times or steel reused 68 times.
+
+The result is a whole-building quantity. The floor and the frame are designed together, and the formwork term is reported separately as construction-stage carbon. That scope fits a journal concerned with the design and construction of buildings. The comparison is this plan, this baseline and modules A1-A3. It is not a Eurocode 8 redesign and it is not an ACI 318 redesign.
+
+I am the sole author. The manuscript is not under consideration elsewhere, and it will not be sent elsewhere while it is in review here. The frozen dataset and the code are public.
+
+Yours sincerely,
+
+Syed Nafiz Reja Hasib
+Independent researcher
+syednafiz2811@gmail.com
+ORCID 0009-0002-7162-7890

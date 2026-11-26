@@ -1,0 +1,27 @@
+Zenodo upload metadata for one record that holds the ShellBench dataset and the preprint. This file does not mint a DOI. Zenodo assigns the DOI at upload.
+
+A dataset record already exists: version 0.4.0, https://doi.org/10.5281/zenodo.24194144, licence CC BY 4.0. A software concept record also exists: https://doi.org/10.5281/zenodo.23851675, licence MIT in the repository citation file. Prefer a new version of the dataset record if the upload is the same dataset. Use a separate record only if this upload is the dataset plus the preprint archive.
+
+Title: Whole-building embodied carbon of thin-shell floors in seismic reinforced-concrete frames: ShellBench dataset and preprint
+
+Upload type: Dataset
+
+Creator: Syed Nafiz Reja Hasib
+ORCID: 0009-0002-7162-7890
+Affiliation: Independent researcher
+
+Licence: CC-BY-4.0
+
+Related identifier: https://github.com/syednafizreja/ShellBench
+Relation: isSupplementTo
+
+Keywords:
+embodied carbon
+thin-shell floor
+seismic design
+reinforced concrete
+formwork reuse
+life cycle assessment
+
+Abstract:
+Thin-shell vaulted floors cut concrete in the slab, but floor-only studies leave out the seismic frame and the formwork. This record archives the ShellBench dataset and the preprint. The study couples 5,184 shell designs to 36 reinforced-concrete frames sized to GB 50010 and GB 50011. Thirty-three frames are comparable. The comparator is a 120 mm cast-in-place beam-slab. The median floor-only module A1-A3 saving is 14.3%. The median whole-building saving is 5.66%, and 5.65% when seven grade-I frames are left out. Thirty-two of the 33 frames are positive. The upper tail is two grade-I frames whose conventional columns are 1,300 mm. The saving does not grow with design acceleration or with storey count, and untopped shells pass the diaphragm check. An A5 term uses published first-use formwork factors. One use removes the saving on 31 of the 32 frames that had saved carbon, for timber and for plywood, and on all 32 for plastic and for steel. Covering every saving frame needs plastic reused 50 times or steel reused 68 times. The benchmark is this plan, this baseline and modules A1-A3. It is not a Eurocode 8 or ACI redesign.

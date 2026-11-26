@@ -1,0 +1,25 @@
+Paste each block into the matching Editorial Manager box. The generative-AI block is a template. Replace the brackets, then use that final wording in the manuscript as well.
+
+CRediT authorship contribution statement
+
+Syed Nafiz Reja Hasib: Conceptualization, Methodology, Software, Validation, Formal analysis, Investigation, Data curation, Writing - original draft, Writing - review and editing, Visualization.
+
+Declaration of competing interest
+
+The author declares that he has no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+Funding
+
+This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
+
+Data availability
+
+The dataset that contains the frozen frames and the verdicts is archived at https://doi.org/10.5281/zenodo.24194144 (version 0.4.0). The software record is https://doi.org/10.5281/zenodo.23851675. Code and result files are available at https://github.com/syednafizreja/ShellBench.
+
+Declaration of generative AI and AI-assisted technologies in the writing process
+
+TEMPLATE. Review and finalise before you paste this box. Do not submit the brackets.
+
+During the preparation of this work the author used [NAME THE TOOL] in order to [STATE THE USE IN ONE SENTENCE, for example: draft text from the author's verified project records]. After using this tool, the author reviewed and edited the content as needed and takes full responsibility for the content of the publication.
+
+The manuscript file currently carries a shorter statement of the same kind. Make the manuscript sentence and this box say the same thing before you upload.
