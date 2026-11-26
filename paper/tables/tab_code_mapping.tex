@@ -1,0 +1,49 @@
+% paper/tables/tab_code_mapping.tex
+% Qualitative and quantitative map of the rules ShellBench actually applied.
+No Eurocode 8 redesign was run.
+No ACI 318 redesign was run.
+No ASCE 7 redesign was run.
+A saving from this GB sweep is not a Eurocode result and not an ACI result.
+% GB clauses below are the ones recorded in docs/design_rules.md, docs/data_card.md
+% and src/shellbench/generator.py. Several were checked by the author on a
+% translation or a third-party copy. Confirm each clause in the official copy.
+% EN 1998-1:2004 text used here: clause 4.4.3.2 (damage-limitation drift) and
+% clause 5.4.3.2.1(3)P (DCM axial cap), read from public copies of that standard.
+% ASCE 7-16 Table 12.12-1 was read from the ASCE Amplify markup of that table.
+% ACI 318-19 Table 22.4.2.1 (0.80 Po for ties) was read from secondary copies
+% of the code text. Confirm those three in the purchased copies before submission.
+\begin{tabular}{lp{3.4cm}p{4.2cm}p{4.4cm}}
+\toprule
+Rule & GB value used & EN 1998-1:2004 & ACI 318-19 / ASCE 7-16 \\
+\midrule
+Elastic drift &
+$1/550$ (0.00182). GB 50011-2010 Table 5.5.1. Frequent earthquake. Elastic. Constant \texttt{DRIFT\_LIMIT}. &
+Clause 4.4.3.2. Damage-limitation drift $d_r \nu \le 0.005h$, $0.0075h$ or $0.010h$, by non-structural class. Not an elastic frequent-earthquake drift. &
+ASCE 7-16 Table 12.12-1. Risk Category I or II: $0.020 h_{sx}$ for other structures, or $0.025 h_{sx}$ for four storeys or fewer with drift-compatible non-structural elements. Inelastic design drift. \\
+\addlinespace
+Height cap &
+GB 50011-2010 Table 6.1.1. At 0.40 g the cap used here is 24 m. \texttt{s07-p040} is 26.15 m and \texttt{s08-p040} is 29.75 m. Both are \texttt{outside\_code}. &
+No 24 m cap at 0.40 g was applied. This note does not quote a substitute height clause. &
+ASCE 7-16 Table 12.2-1 system height limits were not applied. \\
+\addlinespace
+Column axial cap &
+GB 50011-2010 Table 6.3.6. 0.65, 0.75, 0.85, 0.90 for grades I to IV. On the 33 passing conventional frames the largest ratio is 0.647 of that frame's cap, so the cap does not bind. &
+Clause 5.4.3.2.1(3)P, DCM. $\nu_d = N_{Ed}/(A_c f_{cd}) \le 0.65$. The normalising stress is $f_{cd}$, not the GB $f_c$. The DCH clause was not quoted here. &
+ACI 318-19 Table 22.4.2.1. For ties, $P_{n,\max} = 0.80 P_0$. That is a strength cap for accidental eccentricity, not a seismic grade cap of 0.65 to 0.90. Clause 18.7.5 tightens hoops when $P_u > 0.3 A_g f'_c$. Confirm in the code. \\
+\addlinespace
+Seismic grade &
+GB 50011-2010 Table 6.1.2, by intensity and height. Seven of the 33 compared frames are grade I. &
+Clause 5.2.1 names the ductility classes. No grade was mapped onto DCL, DCM or DCH. &
+ACI 318 Chapter 18 ordinary, intermediate and special moment frames, assigned from the ASCE 7 seismic design category. Not assigned here. \\
+\addlinespace
+Diaphragm &
+Not a GB number. GB 50011 Table 6.1.6 and JGJ 3-2010 clauses 3.6.2 and 5.1.5 were read as giving no ratio for this vault. &
+No EN 1998-1 diaphragm check was run. &
+The test that was run is ASCE/SEI 7-16 clause 12.3.1.3, as recorded in the repository: rigid if the in-plane deflection is at most twice the storey drift. Confirm the clause in the ASCE copy. \\
+\addlinespace
+Combination in the generator &
+At least 1.3 gravity and 1.4 earthquake. GB 55002-2021 clause 4.3.2. Constants \texttt{GAMMA\_G\_SEISMIC} and \texttt{GAMMA\_EH}. The anchor, not the family, keeps the thesis factors 1.2 and 1.3. &
+No EN 1990 / EN 1998-1 combination was extracted or run. &
+No ASCE 7 load combination was extracted or run. \\
+\bottomrule
+\end{tabular}

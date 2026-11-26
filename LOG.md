@@ -607,6 +607,10 @@ Later, 28 Oct: I asked for a few days in hand to check things before the AI-assi
 Main risk: about 15 approvals and inputs from me fall in the next ten days, starting with the carbon factors on 29 Oct.
 Compliance: sources - none new. AI use - The AI assistant drafted the plan and the date changes on my approval. Numbers - dates only. Data - nothing confidential. Repo - branch schedule-17nov-proposal, PR #63 merged.
 
+## 26 Nov 2026 - reviewer-risk closures
+
+pytest 287 passed in 66.27 s. No change to `results/` and no re-run of the 5,184-row sweep. Added an independent OpenSees check of the existing frame solver (worst relative error 0.196% on a portal), an A5 formwork sheet on the frozen 33 verdict rows, and a code-mapping table. Record: `paper/audit/RISK_CLOSURES.md`. No Eurocode or ACI redesign was run.
+
 ## Later (parked, outside the charter)
 
 Decided 25 Oct 2026 by the AI assistant under my hand-over ("I let you decide for the best possible impact. From now on."), within the fixed limits: no fees, no moved dates, H1-H4 frozen. Costs are estimates (judgement). Details in docs/impact_strategy.md.

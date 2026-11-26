@@ -1,0 +1,13 @@
+benchmark,quantity,reference,opensees,rel_error,abs_rel_error,limit,pass
+a_cantilever,tip_displacement_m,0.0053333333,0.0053333333,3.2526065e-16,3.2526065e-16,0.005,True
+a_cantilever,base_moment_knm,36,36,3.9474596e-16,3.9474596e-16,0.005,True
+b_fixed_beam,left_end_moment_knm,-80,-80,-0,0,0.005,True
+b_portal,beam_left_moment_knm,-48.377953,-48.283097,-0.0019607228,0.0019607228,0.005,True
+b_portal,column_top_moment_knm,-48.377953,-48.283097,-0.0019607228,0.0019607228,0.005,True
+a_shear3,period_T1_s,0.42897496,0.42900948,8.0466715e-05,8.0466715e-05,0.005,True
+a_shear3,period_T2_s,0.15607007,0.15607851,5.4037524e-05,5.4037524e-05,0.005,True
+a_shear3,roof_displacement_m,0.0063927816,0.0063939249,0.00017884484,0.00017884484,0.005,True
+a_shear3,base_shear_kn,210,210,-3.7105218e-12,3.7105218e-12,0.005,True
+a_moment2,displacement_norm_m,0.018735843,0.018735843,1.2777212e-14,1.2777212e-14,0.005,True
+a_moment2,base_shear_kn,150,150,3.6000832e-15,3.6000832e-15,0.005,True
+a_moment2,period_T1_s,0.45175716,0.45175716,2.1257946e-14,2.1257946e-14,0.005,True
