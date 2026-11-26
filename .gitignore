@@ -11,3 +11,6 @@ spooles.out
 *.egg-info/
 dist/
 
+# Raster previews of the journal figures. The vector PDFs in figures/paper/ are the record.
+paper/figures/preview/
+
