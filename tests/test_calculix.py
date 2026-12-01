@@ -2,7 +2,7 @@
 
 File: tests/test_calculix.py
 
-Skipped where CalculiX is not installed. The tolerance (0.5 %) is the AI assistant's
+Skipped where CalculiX is not installed. The tolerance (0.5 %) is a
 choice for a smoke test (judgement); the shell benchmark with the author's values is
 Day 24.
 """

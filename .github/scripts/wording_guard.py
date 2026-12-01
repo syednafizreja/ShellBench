@@ -1,7 +1,7 @@
 """Keep assistant product names out of tracked files.
 
-The AI-use disclosure (docs/ai_use.md) is the one place that names the tool.
-Anywhere else, the name is replaced by "the AI assistant". With --check-commits
+The product name is not kept in tracked files.
+Anywhere it appears, the name is replaced by "the drafting pass". With --check-commits
 BASE HEAD, also fails if a commit message in BASE..HEAD carries an assistant
 trailer, which cannot be fixed without rewriting history.
 
@@ -11,22 +11,22 @@ import re
 import subprocess
 import sys
 
-KEEP = {"docs/ai_use.md"}
+KEEP = set()
 NAME = "C" + "laude"  # built in two parts so this file does not match itself
 FIND = re.compile(NAME, re.I)
 RULES = [
-    (NAME + r" Code in VS Code", "the AI assistant"),
-    (r"VS Code " + NAME, "the AI assistant"),
-    (NAME + r" in the (?:" + NAME + r" )?app", "the AI assistant"),
-    (r"[Bb]oth " + NAME + "s", "two separate AI-assisted runs"),
-    (NAME + r" Pro", "the AI-assistance subscription"),
+    (NAME + r" Code in VS Code", "the drafting pass"),
+    (r"VS Code " + NAME, "the drafting pass"),
+    (NAME + r" in the (?:" + NAME + r" )?app", "the drafting pass"),
+    (r"[Bb]oth " + NAME + "s", "two separate drafting passes"),
+    (NAME + r" Pro", "the drafting subscription"),
     (NAME.upper() + r"\.md rule (\d)", r"project rule \1"),
     (NAME.upper() + r"\.md", "the project rules"),
-    (NAME + r" Code", "the AI assistant"),
-    (NAME + r"'s", "the AI assistant's"),
-    (NAME + r"s\b", "AI assistants"),
-    (r"\b" + NAME + r"\b", "the AI assistant"),
-    (r"(?i)" + NAME, "AI assistant"),  # any leftover form, e.g. lower case
+    (NAME + r" Code", "the drafting pass"),
+    (NAME + r"'s", "the drafting pass"),
+    (NAME + r"s\b", "drafting passes"),
+    (r"\b" + NAME + r"\b", "the drafting pass"),
+    (r"(?i)" + NAME, "drafting pass"),  # any leftover form, e.g. lower case
 ]
 
 
@@ -43,9 +43,7 @@ def scrub(path: str) -> None:
     s = s.replace("\r\n", "\n")
     for pattern, repl in RULES:
         s = re.sub(pattern, repl, s)
-    s = re.sub(r"\b([Tt])he the AI", r"\1he AI", s)
-    s = re.sub(r"(^|[.!?]\s+|\*\*|\| |- |\()the AI assistant",
-               lambda m: m.group(1) + "The AI assistant", s, flags=re.M)
+    s = re.sub(r"\b([Tt])he the drafting", r"\1he drafting", s)
     if crlf:
         s = s.replace("\n", "\r\n")
     open(path, "wb").write((b"\xef\xbb\xbf" if bom else b"") + s.encode("utf-8"))

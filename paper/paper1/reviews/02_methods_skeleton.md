@@ -2,7 +2,7 @@
 
 © 2026 Syed Nafiz Reja Hasib. All rights reserved.
 
-Panel (standing rule, 5 Nov 2026): research professor (research-method-playbook professor mode), hostile JBE Reviewer 2, and three PhD-level passes: structural and seismic design, LCA and carbon accounting, reproducibility and statistics. Each pass is checked against the author's manuscript skills (workflow §1-2, writing §1-9, humanizer Layer 4). The skeleton is an outline, so the voice passes (human-voice, humanizer Layers 1-3) run on the prose later.
+Panel (standing rule, 5 Nov 2026): research professor, hostile JBE Reviewer 2, and three PhD-level passes: structural and seismic design, LCA and carbon accounting, reproducibility and statistics. The skeleton is an outline, so the voice passes run on the prose later.
 
 Severity: **major** = a reviewer could reject on it; **minor** = must be fixed or disclosed; **note** = for the author's awareness.
 

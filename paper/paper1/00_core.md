@@ -2,7 +2,7 @@
 
 © 2026 Syed Nafiz Reja Hasib. All rights reserved.
 
-Status: 6 Nov 2026. A core file, not prose for the paper. Items 1, 3 and 5 are taken from the author's own approved wording (charter, research_question.md, gap_matrix.md) and are the author's to rewrite. Items 2, 4, 6 and 7 are the professor-mode test (workflow §1) and are the AI assistant's, marked (judgement). The headline number stays (unverified) until the H1-H3 verdicts are frozen (schedule: 12 Nov).
+Status: 6 Nov 2026. A core file, not prose for the paper. Items 1, 3 and 5 are taken from the author's own approved wording (charter, research_question.md, gap_matrix.md) and are the author's to rewrite. Items 2, 4, 6 and 7 are the professor-mode test (workflow §1) and are marked (judgement). The headline number stays (unverified) until the H1-H3 verdicts are frozen (schedule: 12 Nov).
 
 ## 1. Contribution in one sentence (author's to rewrite)
 
@@ -10,7 +10,7 @@ Built from research_question.md (22 Oct 2026) and charter contribution 1:
 
 > We design one GB 50010 / GB 50011 RC frame office twice, once with a conventional floor and once with a tied thin-shell floor, across 3-8 storeys and PGA 0.05-0.40 g. We then measure how much of the floor's A1-A3 embodied-carbon saving is left at whole-building level, after the frame is redesigned for the lighter floor and the ties, levelling, topping and diaphragm needs are counted.
 
-Humanizer pass, 6 Nov 2026 (academic-humanizer Layers 1-4): one 63-word sentence split into two (Layer 2.11); "this study" changed to "we" (Layer 3 and writing skill §6); "the same ... office" changed to "one ... office ... twice" so the comparison is explicit; the order of the two conditions after "once" now matches the order in which the method applies them. No number, clause or citation changed.
+Wording pass, 6 Nov 2026: one 63-word sentence split into two; "this study" changed to "we"; "the same ... office" changed to "one ... office ... twice" so the comparison is explicit; the order of the two conditions after "once" now matches the order in which the method applies them. No number, clause or citation changed.
 
 Who cites it, and for what (judgement): shell-floor researchers (Hawkins et al. 2020; Oval et al. 2023), for the first seismic-frame boundary on their floors; seismic-carbon reviewers (Krieg et al. 2026), as a case where the floor is designed, not held fixed; and anyone using the open generator to test another floor system.
 

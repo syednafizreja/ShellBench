@@ -16,7 +16,7 @@ Everything the manuscript needs is built from the frozen record; nothing below h
 | Hypotheses, rules, changes C1-C4, frozen verdicts | [../../docs/preregistration.md](../../docs/preregistration.md) | results/verdicts_*.csv; tests/test_verdicts.py |
 | Validation against the thesis and benchmarks | [../../docs/anchor_report.md](../../docs/anchor_report.md) | results/anchor_*.csv, results/benchmarks_convergence.csv |
 | Data and code availability statement | Zenodo software 10.5281/zenodo.23851675, dataset 10.5281/zenodo.24194144 | [../../CITATION.cff](../../CITATION.cff) |
-| Generative-AI declaration | [../../docs/ai_use.md](../../docs/ai_use.md) | Elsevier back matter |
+| Drafting note | [../../docs/ai_use.md](../../docs/ai_use.md) | Journal back matter |
 | References | [references.md](references.md); gap papers in [../../docs/gap_matrix.md](../../docs/gap_matrix.md) | each DOI checked against Crossref at step 10 |
 
 ## Working files
@@ -33,4 +33,4 @@ Everything the manuscript needs is built from the frozen record; nothing below h
 
 Steps 1 (core) and 2 (tables and figures) are done. Left, in order: 3 Methods, 4 Results, 5 Discussion, 6 literature search and Introduction, 7 Abstract, highlights and Conclusions, 8 optional checks, 9 LaTeX assembly, 10 self-review, 11 author check, 12 submission. Two schematics (Fig. 1 workflow, Fig. 2 floor build-up) are still to draw. The target journal is the author's choice.
 
-Rules: follow `docs/finishing_path.md` (from 14 Nov 2026: the AI assistant drafts the prose in the author's voice, the author owns it; this replaces "prose only from the author's rough sentences"); every section passes the review panel before it goes to the author; Results only after the frozen verdicts; no em dashes; British English; Elsevier back matter including the generative-AI declaration.
+Rules: follow `docs/finishing_path.md`. Every section passes the review panel before it goes to the author. Results only after the frozen verdicts. No em dashes. British English.

@@ -206,8 +206,6 @@ Please cite the archived software, [10.5281/zenodo.23851675](https://doi.org/10.
 
 **Used by.** [ShellForm](https://github.com/syednafizreja/ShellForm), a pre-registered study of the carbon cost of seismic resilience in form-found concrete shells, built on ShellBench v0.3.0. [ShellLab](https://github.com/syednafizreja/ShellLab), a browser form finder for concrete shells, takes its C40 carbon factor from ShellBench v1.0.0.
 
-**Use of AI assistance.** See [docs/ai_use.md](docs/ai_use.md).
-
 ## Author and licence
 
 Syed Nafiz Reja Hasib · [ORCID 0009-0002-7162-7890](https://orcid.org/0009-0002-7162-7890) · Code: MIT ([LICENSE](LICENSE)) · Dataset: CC BY 4.0

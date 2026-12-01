@@ -1,4 +1,4 @@
-# Keep assistant product names out of tracked files (docs/ai_use.md excepted).
+# Keep assistant product names out of tracked files.
 # Cleans and commits back on every push to main, every same-repo pull request
 # and once a day; fails a pull request whose commit messages name the assistant.
 name: Wording guard

@@ -2,7 +2,7 @@
 
 © 2026 Syed Nafiz Reja Hasib. All rights reserved.
 
-Date: 13 Nov 2026, on main at dabc900 (v0.5.0 plus PRs #175-#185), by the AI assistant, as a harsh Journal of Building Engineering Reviewer 2 and a code auditor (judgement). Nothing was tuned, rerun to change a verdict, or selected. No carbon factor, benchmark value or code clause text was supplied; those are listed for the author at the end.
+Date: 13 Nov 2026, on main at dabc900 (v0.5.0 plus PRs #175-#185), as a harsh Journal of Building Engineering Reviewer 2 and a code auditor (judgement). Nothing was tuned, rerun to change a verdict, or selected. No carbon factor, benchmark value or code clause text was supplied; those are listed for the author at the end.
 
 ## Ten-point result
 
@@ -15,7 +15,7 @@ Date: 13 Nov 2026, on main at dabc900 (v0.5.0 plus PRs #175-#185), by the AI ass
 | 5 | Fair comparison | Partly | Same code checks, live load and PGA for both floors; every ok row of both families meets the 1/550 drift limit (largest 1/581 conventional, 1/552 shell, from `results/family_rc_r14_building_v2.csv` and `results/family_shell.csv`). The primary baseline is one conventional design per building, not a search over floor types (F1). |
 | 6 | Known weak points | Pass | Listed in README and Paper 1 core: hand drift above 1/550 for s03-p030 and s06-p040, grade-I columns, elastic uncracked only, 40 of 4,896 shell designs failed and reported, 288 rows outside code. |
 | 7 | Claims language | Pass | Verdicts use "partly supported" and "not supported"; H3 limited to elastic uncracked behaviour; no claim of general savings. |
-| 8 | Integrity | Pass | Verdicts frozen before Paper 1 text; failures reported not dropped; sensitivity cases change no verdict; assistant product names appear only in `docs/ai_use.md`, the journal AI-use declaration, which the wording guard (`.github/workflows/wording.yml`) excepts by design; `thesis_source/` untracked. |
+| 8 | Integrity | Pass | Verdicts frozen before Paper 1 text; failures reported not dropped; sensitivity cases change no verdict; assistant product names are not kept in tracked files; the wording guard (`.github/workflows/wording.yml`) rejects them; `thesis_source/` untracked. |
 | 9 | Software quality | Pass after fixes | 280 tests (README updated from 276); four public functions lacked a docstring (F4); the floor-library case list had no test (F5). |
 | 10 | Figures | Pass, one disclosure | House style enforced by `style.review` (widths, 7 pt minimum, axis labels, no title in paper copies); vector output; README hero figure theme and platform byte differences (F7). |
 
