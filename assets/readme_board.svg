@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img">
+  <title>Whole-building carbon saving. Median 5.7 percent. 32 of 33 buildings are lower.</title>
+  <desc>Storeys 8 to 3 against peak ground acceleration 0.05 to 0.40 g. Blue is less carbon than the slab, red is more. Colour is clipped at 30 percent. Three cells at 0.40 g have no compliant conventional design.</desc>
+  <defs>
+    <pattern id="na" width="6" height="6" patternUnits="userSpaceOnUse">
+      <rect width="6" height="6" fill="#f7f6f2"/>
+      <path d="M0 6 L6 0" stroke="#c3c2b7" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="scale" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#e34948"/>
+      <stop offset="0.5" stop-color="#f0efec"/>
+      <stop offset="1" stop-color="#2a78d6"/>
+    </linearGradient>
+    <style>
+    .kicker { font: 600 12px Arial, "Liberation Sans", sans-serif; letter-spacing: 1.4px; fill: #52514e; }
+    .big { font: 700 78px Arial, "Liberation Sans", sans-serif; fill: #0b0b0b; }
+    .sub { font: 16px Arial, "Liberation Sans", sans-serif; fill: #52514e; }
+    .ink { font: 16px Arial, "Liberation Sans", sans-serif; fill: #0b0b0b; }
+    .small { font: 13px Arial, "Liberation Sans", sans-serif; fill: #52514e; }
+    .faint { font: 12px Arial, "Liberation Sans", sans-serif; fill: #898781; }
+    .title { font: 700 22px Arial, "Liberation Sans", sans-serif; fill: #0b0b0b; }
+    .axis { font: 12px Arial, "Liberation Sans", sans-serif; fill: #52514e; }
+    .cell { font: 600 13px Arial, "Liberation Sans", sans-serif; }
+    .cell.na { fill: #898781; font-weight: 500; }
+    .trace { fill: none; stroke: #52514e; stroke-width: 1.6; stroke-linecap: round; stroke-dasharray: 14 86;
+      animation: march 6.5s linear infinite; }
+    .trace.soft { stroke: #e1e0d9; stroke-width: 1.6; stroke-dasharray: 8 92; animation-duration: 8s; animation-direction: reverse; }
+    .wash { fill: #0b0b0b; }
+    .sheen { fill: #ffffff; }
+    .bracket, .play, .hold, .live { fill: #0b0b0b; }
+    .hold { display: none; }
+    .ring { fill: none; stroke: #e34948; stroke-width: 1.5; stroke-dasharray: 9 140; animation: spin 2.6s linear infinite; }
+    @keyframes march { to { stroke-dashoffset: -100; } }
+    @keyframes spin { to { stroke-dashoffset: -149; } }
+    @media (prefers-reduced-motion: reduce) {
+      .trace, .ring { animation: none; }
+      .wash, .sheen, .ring, .bracket, .play, .live { display: none; }
+      .hold { display: inline; }
+    }
+    </style>
+  </defs>
+  <rect width="1200" height="600" fill="#f7f6f2"/>
+  
+    <rect x="28" y="24" width="460" height="552" rx="2" fill="#ffffff" stroke="#e1e0d9"/>
+    <path class="trace soft" pathLength="100" d="M28 24 H488 V576 H28 Z"/>
+    <circle class="hold" cx="52" cy="58" r="4"/>
+    <circle class="live" cx="52" cy="58" r="4">
+      <animate attributeName="opacity" values="1;0.2;1" dur="2.4s" repeatCount="indefinite"/>
+    </circle>
+    <text class="kicker" x="66" y="62">WHOLE BUILDING</text>
+    <text class="big" x="48" y="158">5.7%</text>
+    <text class="sub" x="52" y="196">median saving</text>
+    <text class="small" x="52" y="218">5.66 % to two decimal places</text>
+    <text class="ink" x="52" y="252">32 of 33 buildings are lower in carbon</text>
+    <path d="M52 276 H440" stroke="#e1e0d9" stroke-width="1"/>
+    <text class="small" x="52" y="306">Median, against a conventional slab</text>
+    <text class="small" x="52" y="338">Floor alone</text>
+    <rect x="156" y="326" width="196.0" height="14" rx="2" fill="#f0efec"/>
+    <rect x="156" y="326" width="93.67" height="14" rx="2" fill="#52514e"/>
+    <rect class="sheen" x="156" y="326" width="16" height="14" rx="2" opacity="0">
+      <animate attributeName="opacity" values="0;0.7;0" keyTimes="0;0.35;1" dur="2.8s" repeatCount="indefinite"/>
+      <animate attributeName="x" values="156;231.7" dur="2.8s" repeatCount="indefinite"/>
+    </rect>
+    <text class="ink" x="448" y="338" text-anchor="end">14.3%</text>
+    <text class="small" x="52" y="374">Whole building</text>
+    <rect x="156" y="362" width="196.0" height="14" rx="2" fill="#f0efec"/>
+    <rect x="156" y="362" width="37.00" height="14" rx="2" fill="#0b0b0b"/>
+    <rect class="sheen" x="156" y="362" width="14" height="14" rx="2" opacity="0">
+      <animate attributeName="opacity" values="0;0.75;0" keyTimes="0;0.35;1" dur="2.8s" begin="0.45s" repeatCount="indefinite"/>
+      <animate attributeName="x" values="156;177.0" dur="2.8s" begin="0.45s" repeatCount="indefinite"/>
+    </rect>
+    <text class="ink" x="448" y="374" text-anchor="end">5.7%</text>
+    <text class="faint" x="156" y="394">0</text>
+    <text class="faint" x="254" y="394" text-anchor="middle">15</text>
+    <text class="faint" x="352" y="394" text-anchor="end">30 %</text>
+    <text class="small" x="52" y="436">The saving shrinks because the floor is only</text>
+    <text class="small" x="52" y="456">part of the building. The frame, footings</text>
+    <text class="small" x="52" y="476">and the rest stay.</text>
+    <text class="faint" x="52" y="518">33 buildings. Red is the one increase.</text>
+    <rect x="52" y="536" width="8" height="8" rx="1" fill="#0b0b0b"/><rect x="63" y="536" width="8" height="8" rx="1" fill="#0b0b0b"/><rect x="74" y="536" width="8" height="8" rx="1" fill="#0b0b0b"/><rect x="85" y="536" width="8" height="8" rx="1" fill="#0b0b0b"/><rect x="96" y="536" width="8" height="8" rx="1" fill="#0b0b0b"/><rect x="107" y="536" width="8" height="8" rx="1" fill="#0b0b0b"/><rect x="118" y="536" width="8" height="8" rx="1" fill="#0b0b0b"/><rect x="129" y="536" width="8" height="8" rx="1" fill="#0b0b0b"/><rect x="140" y="536" width="8" height="8" rx="1" fill="#0b0b0b"/><rect x="151" y="536" width="8" height="8" rx="1" fill="#0b0b0b"/><rect x="162" y="536" width="8" height="8" rx="1" fill="#0b0b0b"/><rect x="173" y="536" width="8" height="8" rx="1" fill="#0b0b0b"/><rect x="184" y="536" width="8" height="8" rx="1" fill="#0b0b0b"/><rect x="195" y="536" width="8" height="8" rx="1" fill="#0b0b0b"/><rect x="206" y="536" width="8" height="8" rx="1" fill="#0b0b0b"/><rect x="217" y="536" width="8" height="8" rx="1" fill="#0b0b0b"/><rect x="228" y="536" width="8" height="8" rx="1" fill="#0b0b0b"/><rect x="239" y="536" width="8" height="8" rx="1" fill="#0b0b0b"/><rect x="250" y="536" width="8" height="8" rx="1" fill="#0b0b0b"/><rect x="261" y="536" width="8" height="8" rx="1" fill="#0b0b0b"/><rect x="272" y="536" width="8" height="8" rx="1" fill="#e34948"/><rect x="283" y="536" width="8" height="8" rx="1" fill="#0b0b0b"/><rect x="294" y="536" width="8" height="8" rx="1" fill="#0b0b0b"/><rect x="305" y="536" width="8" height="8" rx="1" fill="#0b0b0b"/><rect x="316" y="536" width="8" height="8" rx="1" fill="#0b0b0b"/><rect x="327" y="536" width="8" height="8" rx="1" fill="#0b0b0b"/><rect x="338" y="536" width="8" height="8" rx="1" fill="#0b0b0b"/><rect x="349" y="536" width="8" height="8" rx="1" fill="#0b0b0b"/><rect x="360" y="536" width="8" height="8" rx="1" fill="#0b0b0b"/><rect x="371" y="536" width="8" height="8" rx="1" fill="#0b0b0b"/><rect x="382" y="536" width="8" height="8" rx="1" fill="#0b0b0b"/><rect x="393" y="536" width="8" height="8" rx="1" fill="#0b0b0b"/><rect x="404" y="536" width="8" height="8" rx="1" fill="#0b0b0b"/>
+    <rect class="hold" x="52" y="531" width="8" height="3" rx="1"/>
+    <rect class="play" x="52" y="531" width="8" height="3" rx="1">
+      <animate attributeName="x" values="52;404" dur="11s" repeatCount="indefinite"/>
+    </rect>
+    
+  
+    <text class="title" x="520" y="58">Whole-building saving, S_b</text>
+    <text class="small" x="520" y="82">Storeys down the rows, 8 at the top. One building per cell.</text>
+    <rect x="520" y="96" width="444" height="432" rx="2" fill="#ffffff" stroke="#e1e0d9"/>
+    <path class="trace" pathLength="100" d="M520 96 H964 V528 H520 Z"/>
+    <text class="axis" x="536" y="145.0" text-anchor="end">8</text><text class="axis" x="536" y="211.0" text-anchor="end">7</text><text class="axis" x="536" y="277.0" text-anchor="end">6</text><text class="axis" x="536" y="343.0" text-anchor="end">5</text><text class="axis" x="536" y="409.0" text-anchor="end">4</text><text class="axis" x="536" y="475.0" text-anchor="end">3</text>
+    <rect x="548" y="112" width="58" height="58" rx="2" fill="#c8d7e8"/><rect x="614" y="112" width="58" height="58" rx="2" fill="#cad8e8"/><rect x="680" y="112" width="58" height="58" rx="2" fill="#cad8e8"/><rect x="746" y="112" width="58" height="58" rx="2" fill="#d9e1e9"/><rect x="812" y="112" width="58" height="58" rx="2" fill="#2a78d6"/><rect x="878" y="112" width="58" height="58" rx="2" fill="url(#na)"/><rect x="548" y="178" width="58" height="58" rx="2" fill="#c8d7e8"/><rect x="614" y="178" width="58" height="58" rx="2" fill="#b7cde6"/><rect x="680" y="178" width="58" height="58" rx="2" fill="#d0dce8"/><rect x="746" y="178" width="58" height="58" rx="2" fill="#d3dee9"/><rect x="812" y="178" width="58" height="58" rx="2" fill="#7eaadf"/><rect x="878" y="178" width="58" height="58" rx="2" fill="url(#na)"/><rect x="548" y="244" width="58" height="58" rx="2" fill="#cad8e8"/><rect x="614" y="244" width="58" height="58" rx="2" fill="#c7d6e7"/><rect x="680" y="244" width="58" height="58" rx="2" fill="#c8d7e8"/><rect x="746" y="244" width="58" height="58" rx="2" fill="#d0dce8"/><rect x="812" y="244" width="58" height="58" rx="2" fill="#bacfe6"/><rect x="878" y="244" width="58" height="58" rx="2" fill="#b7cde6"/><rect x="548" y="310" width="58" height="58" rx="2" fill="#cad8e8"/><rect x="614" y="310" width="58" height="58" rx="2" fill="#cfdbe8"/><rect x="680" y="310" width="58" height="58" rx="2" fill="#b0c8e5"/><rect x="746" y="310" width="58" height="58" rx="2" fill="#ccd9e8"/><rect x="812" y="310" width="58" height="58" rx="2" fill="#f0edea"/><rect x="878" y="310" width="58" height="58" rx="2" fill="url(#na)"/><rect x="548" y="376" width="58" height="58" rx="2" fill="#d2dde9"/><rect x="614" y="376" width="58" height="58" rx="2" fill="#c7d6e7"/><rect x="680" y="376" width="58" height="58" rx="2" fill="#d3dee9"/><rect x="746" y="376" width="58" height="58" rx="2" fill="#d8e1e9"/><rect x="812" y="376" width="58" height="58" rx="2" fill="#d6e0e9"/><rect x="878" y="376" width="58" height="58" rx="2" fill="#dde3ea"/><rect x="548" y="442" width="58" height="58" rx="2" fill="#ccd9e8"/><rect x="614" y="442" width="58" height="58" rx="2" fill="#b4cbe5"/><rect x="680" y="442" width="58" height="58" rx="2" fill="#b9cee6"/><rect x="746" y="442" width="58" height="58" rx="2" fill="#d5dfe9"/><rect x="812" y="442" width="58" height="58" rx="2" fill="#dde3ea"/><rect x="878" y="442" width="58" height="58" rx="2" fill="#bed1e6"/>
+    <rect class="wash" x="548" y="112" width="58" height="388" opacity="0"><animate attributeName="opacity" values="0;0;0.16;0.16;0;0" keyTimes="0;0.08;0.12;0.22;0.30;1" dur="6.9s" begin="0.0s" repeatCount="indefinite"/></rect><rect class="wash" x="614" y="112" width="58" height="388" opacity="0"><animate attributeName="opacity" values="0;0;0.16;0.16;0;0" keyTimes="0;0.08;0.12;0.22;0.30;1" dur="6.9s" begin="1.15s" repeatCount="indefinite"/></rect><rect class="wash" x="680" y="112" width="58" height="388" opacity="0"><animate attributeName="opacity" values="0;0;0.16;0.16;0;0" keyTimes="0;0.08;0.12;0.22;0.30;1" dur="6.9s" begin="2.3s" repeatCount="indefinite"/></rect><rect class="wash" x="746" y="112" width="58" height="388" opacity="0"><animate attributeName="opacity" values="0;0;0.16;0.16;0;0" keyTimes="0;0.08;0.12;0.22;0.30;1" dur="6.9s" begin="3.4499999999999997s" repeatCount="indefinite"/></rect><rect class="wash" x="812" y="112" width="58" height="388" opacity="0"><animate attributeName="opacity" values="0;0;0.16;0.16;0;0" keyTimes="0;0.08;0.12;0.22;0.30;1" dur="6.9s" begin="4.6s" repeatCount="indefinite"/></rect><rect class="wash" x="878" y="112" width="58" height="388" opacity="0"><animate attributeName="opacity" values="0;0;0.16;0.16;0;0" keyTimes="0;0.08;0.12;0.22;0.30;1" dur="6.9s" begin="5.75s" repeatCount="indefinite"/></rect>
+    <text class="cell" x="577.0" y="145.0" text-anchor="middle" fill="#0b0b0b">6.0</text><text class="cell" x="643.0" y="145.0" text-anchor="middle" fill="#0b0b0b">5.6</text><text class="cell" x="709.0" y="145.0" text-anchor="middle" fill="#0b0b0b">5.7</text><text class="cell" x="775.0" y="145.0" text-anchor="middle" fill="#0b0b0b">3.4</text><text class="cell" x="841.0" y="145.0" text-anchor="middle" fill="#ffffff">30.7</text><text class="cell na" x="907.0" y="145.0" text-anchor="middle">n/a</text><text class="cell" x="577.0" y="211.0" text-anchor="middle" fill="#0b0b0b">5.9</text><text class="cell" x="643.0" y="211.0" text-anchor="middle" fill="#0b0b0b">8.5</text><text class="cell" x="709.0" y="211.0" text-anchor="middle" fill="#0b0b0b">4.8</text><text class="cell" x="775.0" y="211.0" text-anchor="middle" fill="#0b0b0b">4.3</text><text class="cell" x="841.0" y="211.0" text-anchor="middle" fill="#0b0b0b">17.3</text><text class="cell na" x="907.0" y="211.0" text-anchor="middle">n/a</text><text class="cell" x="577.0" y="277.0" text-anchor="middle" fill="#0b0b0b">5.8</text><text class="cell" x="643.0" y="277.0" text-anchor="middle" fill="#0b0b0b">6.1</text><text class="cell" x="709.0" y="277.0" text-anchor="middle" fill="#0b0b0b">5.9</text><text class="cell" x="775.0" y="277.0" text-anchor="middle" fill="#0b0b0b">4.8</text><text class="cell" x="841.0" y="277.0" text-anchor="middle" fill="#0b0b0b">8.0</text><text class="cell" x="907.0" y="277.0" text-anchor="middle" fill="#0b0b0b">8.5</text><text class="cell" x="577.0" y="343.0" text-anchor="middle" fill="#0b0b0b">5.8</text><text class="cell" x="643.0" y="343.0" text-anchor="middle" fill="#0b0b0b">5.1</text><text class="cell" x="709.0" y="343.0" text-anchor="middle" fill="#0b0b0b">9.6</text><text class="cell" x="775.0" y="343.0" text-anchor="middle" fill="#0b0b0b">5.5</text><text class="cell" x="841.0" y="343.0" text-anchor="middle" fill="#0b0b0b">-0.3</text><text class="cell na" x="907.0" y="343.0" text-anchor="middle">n/a</text><text class="cell" x="577.0" y="409.0" text-anchor="middle" fill="#0b0b0b">4.6</text><text class="cell" x="643.0" y="409.0" text-anchor="middle" fill="#0b0b0b">6.2</text><text class="cell" x="709.0" y="409.0" text-anchor="middle" fill="#0b0b0b">4.2</text><text class="cell" x="775.0" y="409.0" text-anchor="middle" fill="#0b0b0b">3.6</text><text class="cell" x="841.0" y="409.0" text-anchor="middle" fill="#0b0b0b">3.8</text><text class="cell" x="907.0" y="409.0" text-anchor="middle" fill="#0b0b0b">2.8</text><text class="cell" x="577.0" y="475.0" text-anchor="middle" fill="#0b0b0b">5.4</text><text class="cell" x="643.0" y="475.0" text-anchor="middle" fill="#0b0b0b">9.0</text><text class="cell" x="709.0" y="475.0" text-anchor="middle" fill="#0b0b0b">8.3</text><text class="cell" x="775.0" y="475.0" text-anchor="middle" fill="#0b0b0b">4.1</text><text class="cell" x="841.0" y="475.0" text-anchor="middle" fill="#0b0b0b">3.0</text><text class="cell" x="907.0" y="475.0" text-anchor="middle" fill="#0b0b0b">7.7</text>
+    <circle cx="841.0" cy="339.0" r="23" fill="none" stroke="#e34948" stroke-width="1.25"/>
+    <circle class="ring" cx="841.0" cy="339.0" r="23"/>
+    <rect class="hold" x="534" y="112" width="3" height="58" rx="1"/>
+    <rect class="bracket" x="534" y="112" width="3" height="58" rx="1">
+      <animate attributeName="y" values="112;178;244;310;376;442;112" keyTimes="0;0.16;0.32;0.48;0.64;0.80;1" dur="9.6s" repeatCount="indefinite" calcMode="discrete"/>
+    </rect>
+    <text class="axis" x="577.0" y="522" text-anchor="middle">0.05</text><text class="axis" x="643.0" y="522" text-anchor="middle">0.10</text><text class="axis" x="709.0" y="522" text-anchor="middle">0.15</text><text class="axis" x="775.0" y="522" text-anchor="middle">0.20</text><text class="axis" x="841.0" y="522" text-anchor="middle">0.30</text><text class="axis" x="907.0" y="522" text-anchor="middle">0.40</text>
+    <text class="faint" x="742.0" y="540" text-anchor="middle">peak ground acceleration [g]</text>
+    
+  
+    <rect x="984" y="112" width="188" height="400" rx="2" fill="#ffffff" stroke="#e1e0d9"/>
+    <text class="kicker" x="1004" y="144">COLOUR</text>
+    <text class="faint" x="1004" y="168">clipped at the ends</text>
+    <rect x="1008" y="192" width="16" height="220" rx="2" fill="url(#scale)" stroke="#e1e0d9"/>
+    <text class="small" x="1036" y="204">+30</text>
+    <text class="faint" x="1036" y="222">less carbon</text>
+    <text class="small" x="1036" y="306">0</text>
+    <text class="small" x="1036" y="404">−30</text>
+    <text class="faint" x="1036" y="422">more carbon</text>
+    <text class="small" x="1004" y="452">n/a</text>
+    <text class="faint" x="1004" y="472">no compliant slab</text>
+    
+  <text class="faint" x="36" y="590">The minimum is −0.33 % and the maximum is 30.68 %. Cell numbers are one decimal place. results/verdicts_buildings.csv, base case.</text>
+</svg>

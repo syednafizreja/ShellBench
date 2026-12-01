@@ -632,3 +632,7 @@ Compliance: sources - none new. AI use - The AI assistant made these impact deci
 
 Done: clause checklist and Editorial Manager files are in paper/submission/. The flat package compiled with Tectonic 0.17.0. The PDF is 33 pages and has no document-information date. results/ was not edited.
 Open: confirm the clauses in paper/submission/CLAUSE_CHECKLIST.md against the official copies before upload.
+
+## 1 Dec 2026 - README live board
+
+Added `scripts/make_readme_boards.py` and `assets/readme_board.svg`. The board is drawn from the base case of `results/verdicts_buildings.csv` and checked against `docs/img/hero.json` and the H1 row of `results/verdicts_summary.csv`. It shows the median as 5.7 % (5.66 % to two decimal places), the floor median as 14.3 %, and 32 of 33 buildings lower. The picture matrices are unchanged. `results/` was not edited and the sweep was not re-run.

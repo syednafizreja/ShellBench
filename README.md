@@ -1,3 +1,5 @@
+![Whole-building saving. The median is 5.7 percent, and 32 of 33 buildings are lower. Each cell is one building.](assets/readme_board.svg)
+
 # ShellBench
 
 Whole-building embodied carbon of thin-shell floors in GB-code reinforced-concrete frames. A thin-shell floor saves concrete. Does the building save carbon once the frame, footings, diaphragm and topping are designed to code? 36 buildings, 5,184 shell-floor designs, pre-registered verdicts.
@@ -52,6 +54,7 @@ python scripts/reproduce.py           # every result in results/ that Paper 1 us
 python -m shellbench.figures          # redraw every figure from results/
 python scripts/strip_factor_bound.py  # plan-to-strip sensitivity of H1
 python scripts/readme_hero.py         # the matrices at the top of this page
+python scripts/make_readme_boards.py   # the live board above those matrices
 ```
 
 No solver at hand? [docs/long_term.md](docs/long_term.md) says how to use the record without running anything and what to do when a solver no longer installs.
